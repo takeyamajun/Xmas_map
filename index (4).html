@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B3B36" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="代官山〜恵比寿 クリスマスマップ" />
+  <meta property="og:description" content="2026年12月24日（木）・25日（金）想定 ｜ 12:00集合・一筆書きルート" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231B3B36'/%3E%3Cpath d='M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23F4E9D2'/%3E%3C/svg%3E" />
+  <title>代官山〜恵比寿 クリスマスマップ</title>
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFE6;
+      --border: #E6E0D4;
+      --border-strong: #D5CCBC;
+      --text: #1F2421;
+      --text-muted: #5F635E;
+      --text-light: #8A877F;
+
+      --forest: #1B3B36;
+      --forest-soft: #E9F0EE;
+      --gold: #B88B32;
+      --gold-soft: #FBF4E6;
+      --teal: #2D6A5F;
+      --teal-soft: #EAF3F1;
+      --burgundy: #8C2D42;
+      --burgundy-soft: #F9EDF0;
+      --terracotta: #C86D44;
+      --terracotta-soft: #FBEEE8;
+      --slate: #4A6482;
+      --slate-soft: #EDF2F7;
+      --warn: #A85B18;
+      --warn-soft: #FDF3E7;
+
+      --shadow-sm: 0 2px 8px rgba(27, 59, 54, 0.05);
+      --shadow-md: 0 8px 24px rgba(27, 59, 54, 0.09);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Georgia", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a {
+      font-family: inherit;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-accent {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #F4E9D2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-left: 36px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .date-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .date-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .date-btn.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fav-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--forest);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fav-header-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .fav-count {
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* Mobile View Switcher */
+    .mobile-tabs {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      gap: 8px;
+    }
+
+    .mobile-tab {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .mobile-tab.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.62fr) minmax(350px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Map Panel */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 86px;
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #FCFBF8;
+    }
+
+    .time-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .chip[data-time="morning"].active {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .chip[data-time="afternoon"].active {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .chip[data-time="evening"].active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .map-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-input {
+      accent-color: var(--forest);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .zoom-btn {
+      border: none;
+      background: transparent;
+      color: var(--forest);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .zoom-btn:last-child {
+      border-right: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .zoom-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1000 / 720;
+      background: #F7F4EC;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .map-viewport.grabbing {
+      cursor: grabbing;
+    }
+
+    #route-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    /* SVG Styles */
+    .route-anim {
+      stroke-dasharray: 10 8;
+      animation: dashFlow 1.6s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.05); opacity: 0; }
+    }
+
+    .pin-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .pin-group.dimmed {
+      opacity: 0.22;
+    }
+
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 1.5s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .pin-label-box {
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    /* Selected Floating Hint / Detail Card inside map bottom on desktop */
+    .map-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #FCFBF8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Category Filter Bar */
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .cat-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--forest);
+      box-shadow: inset 0 0 0 1px var(--forest);
+    }
+
+    /* Side Panel */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FCFBF8;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    /* Spot Detail Card */
+    .detail-body {
+      padding: 14px 16px;
+    }
+
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-main { background: var(--forest-soft); color: var(--forest); }
+    .badge-reserved { background: var(--burgundy-soft); color: var(--burgundy); }
+    .badge-shop { background: var(--gold-soft); color: #7C5B16; }
+    .badge-bakery { background: var(--terracotta-soft); color: #944420; }
+    .badge-art { background: var(--slate-soft); color: #314761; }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #EBD0AC; }
+
+    .detail-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .detail-meta {
+      display: grid;
+      gap: 4px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      background: var(--bg);
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .detail-desc {
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .detail-note {
+      font-size: 0.75rem;
+      color: var(--warn);
+      background: var(--warn-soft);
+      border: 1px solid #EED4B0;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--forest);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--forest);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #244D46;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      color: var(--forest);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-ghost.starred {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #7C5B16;
+    }
+
+    .tour-nav {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .tour-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--forest);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .tour-btn:hover {
+      background: var(--forest-soft);
+    }
+
+    /* Timeline & List Tabs */
+    .panel-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #FCFBF8;
+    }
+
+    .panel-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 10px 8px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .panel-tab.active {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+      background: var(--surface);
+    }
+
+    .list-scroll {
+      max-height: 520px;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .section-divider {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      padding: 4px 2px 2px;
+      border-bottom: 1px dashed var(--border);
+      margin-top: 4px;
+    }
+
+    .spot-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .spot-item:hover {
+      border-color: var(--border-strong);
+      background: #FCFBF8;
+    }
+
+    .spot-item.selected {
+      border-color: var(--forest);
+      background: var(--forest-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .spot-item.selected-morning { border-color: var(--gold); background: var(--gold-soft); }
+    .spot-item.selected-afternoon { border-color: var(--teal); background: var(--teal-soft); }
+    .spot-item.selected-evening { border-color: var(--burgundy); background: var(--burgundy-soft); }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .spot-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .spot-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .spot-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .spot-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .star-btn {
+      border: none;
+      background: transparent;
+      color: #C7C0B2;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .star-btn.active {
+      color: var(--gold);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Closed / Notice Accordion */
+    .accordion-btn {
+      width: 100%;
+      border: none;
+      background: #FCFBF8;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--forest);
+      text-align: left;
+    }
+
+    .accordion-body {
+      padding: 0 16px 14px;
+      display: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .accordion-body.open {
+      display: block;
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .notice-list li {
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .notice-list strong {
+      color: var(--text);
+    }
+
+    .date-context-banner {
+      margin: 8px 14px 0;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--forest-soft);
+      border: 1px solid #C9DDD8;
+      color: var(--forest);
+      font-size: 0.73rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-context-banner.warn {
+      background: var(--warn-soft);
+      border-color: #EBD0AC;
+      color: var(--warn);
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px 12px 24px;
+      }
+
+      .map-card {
+        position: static;
+      }
+
+      .subtitle {
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .header {
+        padding: 12px 14px;
+      }
+
+      .mobile-tabs {
+        display: flex;
+      }
+
+      .workspace[data-mobile-view="map"] .side-panel {
+        display: none;
+      }
+
+      .workspace[data-mobile-view="list"] .map-card {
+        display: none;
+      }
+
+      .list-scroll {
+        max-height: none;
+      }
+    }
+
+    /* ===== Enhancements ===== */
+    :root { --text-light:#6F6C65; --header-h:76px; }
+    button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    :focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+    .header { background: rgba(255,255,255,.93); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+    .steps { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:10px 8px 8px; border-bottom:1px solid var(--border); }
+    .step { position:relative; border:0; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; padding:0 2px; color:var(--text-muted); font-family:inherit; }
+    .step::before { content:""; position:absolute; top:13px; left:-50%; width:100%; height:2px; background:var(--border); }
+    .step:first-child::before { display:none; }
+    .step i { position:relative; z-index:1; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:.76rem; font-weight:800; background:var(--surface); border:2px solid var(--c); color:var(--c); transition:all .2s; }
+    .step.on i { background:var(--c); color:#fff; box-shadow:0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
+    .step b { font-size:.7rem; font-variant-numeric:tabular-nums; color:var(--text); }
+    .step span { font-size:.66rem; font-weight:600; white-space:nowrap; }
+    .step.on span { color:var(--c); font-weight:800; }
+    .step.now b::after { content:"いま"; margin-left:3px; font-size:.58rem; padding:0 4px; border-radius:9px; background:var(--burgundy); color:#fff; }
+
+    .map-viewport { aspect-ratio:auto; height:clamp(380px, calc(100vh - 390px), 700px); touch-action:pan-y; }
+    .map-viewport.zoomed { touch-action:none; }
+    .map-hint { position:absolute; right:8px; bottom:8px; font-size:.66rem; color:var(--text-muted); background:rgba(255,255,255,.88); border:1px solid var(--border); border-radius:999px; padding:2px 9px; pointer-events:none; transition:opacity .4s; }
+    .map-hint.hide { opacity:0; }
+    .pin-group:focus { outline:none; }
+    .pin-group:focus-visible circle:not(.pin-pulse) { stroke:#B88B32; stroke-width:4; }
+    .pin-label-box { pointer-events:auto; cursor:pointer; }
+
+    .peek { display:none; }
+    .btn-primary.alt { background:var(--surface); color:var(--forest); }
+    .btn-primary.alt:hover { background:var(--forest-soft); }
+    .spot-item { transition:border-color .16s, background .16s, transform .16s, box-shadow .16s; }
+    .spot-item:hover { transform:translateY(-1px); box-shadow:var(--shadow-md); }
+    .detail-body.fade { animation:fade .25s ease; }
+    @keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+    .share-btn { justify-content:center; flex-shrink:0; }
+    .list-scroll > * { flex-shrink:0; }
+    .toast { position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); background:var(--forest); color:#fff; font-size:.8rem; padding:9px 16px; border-radius:999px; box-shadow:var(--shadow-md); opacity:0; pointer-events:none; transition:all .25s; z-index:50; white-space:nowrap; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+
+    @media (min-width:1041px) { .map-card { top:calc(var(--header-h) + 10px); } }
+    @media (max-width:1040px) { .workspace { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:720px) {
+      .header { position:static; padding:10px 14px; }
+      .subtitle { font-size:.72rem; }
+      .header-controls { width:100%; justify-content:space-between; }
+      .date-btn, .fav-header-btn { min-height:36px; padding-inline:14px; }
+      .mobile-tabs { position:sticky; top:0; z-index:30; }
+      .mobile-tab { min-height:40px; }
+      .workspace { padding:10px 8px calc(24px + env(safe-area-inset-bottom)); }
+      .time-filters, .cat-bar { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+      .time-filters { width:100%; }
+      .chip, .cat-chip { flex-shrink:0; min-height:34px; }
+      .map-right-tools { width:100%; justify-content:space-between; }
+      .zoom-btn { min-height:34px; min-width:40px; }
+      .map-viewport { height:clamp(320px, 50vh, 480px); height:clamp(320px, 50svh, 480px); }
+      .map-card > * { order:5; }
+      .map-card > .map-toolbar { order:0; }
+      .map-card > .steps { order:1; }
+      .map-card > .map-viewport { order:2; }
+      .map-card > .peek { order:3; }
+      .map-card > .date-context-banner { order:4; margin-block:8px; }
+      .legend { display:none; }
+      .step span { font-size:.6rem; }
+      .peek { display:block; padding:11px 12px 12px; border-top:1px solid var(--border); }
+      .peek-meta { font-size:.72rem; font-weight:700; color:var(--text-muted); }
+      .peek-name { font-family:var(--font-serif); font-weight:700; font-size:1rem; margin:1px 0 2px; }
+      .peek-area { font-size:.73rem; color:var(--text-muted); margin-bottom:8px; }
+      .peek .detail-note { margin-bottom:8px; }
+      .peek-actions { display:flex; flex-wrap:wrap; gap:6px; }
+      .peek-actions > * { flex:1 1 auto; justify-content:center; min-height:40px; }
+      .peek-actions .nav { flex:0 0 44px; }
+      .btn-primary, .btn-ghost, .tour-btn { min-height:38px; }
+      .star-btn { min-width:40px; min-height:40px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="title-row">
+            <span class="title-accent" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+              </svg>
+            </span>
+            <h1>代官山〜恵比寿 クリスマスマップ</h1>
+          </div>
+          <p class="subtitle">2026年12月24日（木）・25日（金）想定 ｜ 12:00集合・一筆書きルート</p>
+        </div>
+
+        <div class="header-controls">
+          <div class="date-toggle" role="group" aria-label="日程切替">
+            <button class="date-btn active" id="btn-date-24" data-date="24">12/24(木)</button>
+            <button class="date-btn" id="btn-date-25" data-date="25">12/25(金)</button>
+          </div>
+          <button class="fav-header-btn" id="open-favs-btn" title="★を付けた立ち寄り候補を一覧表示">
+            <span>★ 選んだ候補</span>
+            <span class="fav-count" id="fav-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-tabs" role="tablist">
+      <button class="mobile-tab active" data-mobile="map">ルートマップ</button>
+      <button class="mobile-tab" data-mobile="list">スケジュール・候補</button>
+    </div>
+
+    <main class="workspace" id="workspace" data-mobile-view="map">
+      <!-- Left: Interactive SVG Map -->
+      <section class="map-card" aria-label="インタラクティブ・ルートマップ">
+        <div class="map-toolbar">
+          <div class="time-filters" role="group" aria-label="時間帯フィルター">
+            <button class="chip active" data-time="all">すべて</button>
+            <button class="chip" data-time="morning"><span class="dot" style="background:var(--gold)"></span>12:00–14:00 買い物・昼前</button>
+            <button class="chip" data-time="afternoon"><span class="dot" style="background:var(--teal)"></span>14:00–16:50 ランチ・T-SITE</button>
+            <button class="chip" data-time="evening"><span class="dot" style="background:var(--burgundy)"></span>16:50–21:30 イルミ・夜カフェ</button>
+          </div>
+          <div class="map-right-tools">
+            <label class="switch-label">
+              <input type="checkbox" id="toggle-all-labels" class="switch-input" />
+              <span>ラベル全表示</span>
+            </label>
+            <div class="zoom-controls" aria-label="マップ拡大縮小">
+              <button class="zoom-btn" id="zoom-in" title="拡大">+</button>
+              <button class="zoom-btn" id="zoom-out" title="縮小">−</button>
+              <button class="zoom-btn" id="zoom-reset" title="表示をリセット">リセット</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-bar" role="group" aria-label="カテゴリ表示切替">
+          <button class="cat-chip active" data-cat="main"><span class="dot" style="background:var(--forest)"></span>メイン行程</button>
+          <button class="cat-chip active" data-cat="shop"><span class="dot" style="background:var(--gold)"></span>買い物・雑貨</button>
+          <button class="cat-chip active" data-cat="bakery"><span class="dot" style="background:var(--terracotta)"></span>パン屋</button>
+          <button class="cat-chip active" data-cat="art"><span class="dot" style="background:var(--slate)"></span>アート・屋内</button>
+          <button class="cat-chip active" data-cat="warn"><span class="dot" style="background:var(--warn)"></span>要確認（定休日注意）</button>
+        </div>
+
+        <div class="date-context-banner warn" id="date-banner">
+          <span id="date-banner-text">12/24(木)表示中：ZAPADY-DOO代官山に木曜定休の記載あり。東京都写真美術館は20:00まで開館、クリスマスマルシェは17:00開始。</span>
+        </div>
+
+        <div class="steps" id="steps" role="group" aria-label="メイン行程"></div>
+
+        <div class="map-viewport" id="map-viewport">
+          <svg id="route-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="代官山から恵比寿への一筆書きルートマップ">
+            <defs>
+              <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EAE4D7" stroke-width="0.6" />
+              </pattern>
+              <filter id="pin-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1B3B36" flood-opacity="0.22" />
+              </filter>
+              <filter id="badge-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#1B3B36" flood-opacity="0.14" />
+              </filter>
+              <marker id="arrow-north" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 10 L 5 0 L 10 10 z" fill="#1B3B36" />
+              </marker>
+            </defs>
+
+            <!-- Viewport transform group for pan/zoom -->
+            <g id="map-camera">
+              <!-- Base map & subtle grid -->
+              <rect x="-200" y="-200" width="1400" height="1120" fill="#F7F4EC" />
+              <rect x="0" y="0" width="1000" height="720" fill="url(#grid-pattern)" />
+
+              <!-- District Soft Zones -->
+              <!-- 代官山T-SITE -->
+              <path d="M 88 148 Q 145 128 205 156 L 214 236 Q 152 264 96 238 Z" fill="#E6EFEA" stroke="#C8DBD2" stroke-width="1.2" />
+              <text x="152" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5D7D72" letter-spacing="0.06em">代官山T-SITE</text>
+
+              <!-- フォレストゲート代官山 -->
+              <rect x="266" y="156" width="114" height="82" rx="14" fill="#F3ECDE" stroke="#E0D2B8" stroke-width="1.2" />
+              <text x="323" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8C7344" letter-spacing="0.04em">フォレストゲート</text>
+
+              <!-- ヒルサイドテラス -->
+              <path d="M 170 282 L 260 282 L 274 374 L 176 378 Z" fill="#EFEBE2" stroke="#DCD3C1" stroke-width="1.2" />
+              <text x="224" y="294" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7B7467" letter-spacing="0.04em">ヒルサイドテラス</text>
+
+              <!-- 恵比寿ガーデンプレイス -->
+              <path d="M 762 462 L 948 456 Q 964 456 964 474 L 958 634 Q 958 650 940 650 L 768 648 Q 752 648 752 632 L 752 478 Q 752 462 762 462 Z" fill="#F2E7EA" stroke="#DFC7CE" stroke-width="1.3" />
+              <text x="858" y="476" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C4E5D" letter-spacing="0.05em">恵比寿ガーデンプレイス</text>
+
+              <!-- Major Roads -->
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 旧山手通り -->
+                <path d="M 70 45 L 175 220 L 215 305 L 270 510" stroke="#FFFFFF" stroke-width="16" />
+                <path d="M 70 45 L 175 220 L 215 305 L 270 510" stroke="#DDD6C7" stroke-width="1.2" />
+
+                <!-- 八幡通り -->
+                <path d="M 200 270 L 310 275 L 540 95" stroke="#FFFFFF" stroke-width="14" />
+                <path d="M 200 270 L 310 275 L 540 95" stroke="#DDD6C7" stroke-width="1.2" />
+
+                <!-- 駒沢通り -->
+                <path d="M 120 490 L 420 395 L 650 350 L 960 295" stroke="#FFFFFF" stroke-width="18" />
+                <path d="M 120 490 L 420 395 L 650 350 L 960 295" stroke="#DDD6C7" stroke-width="1.2" />
+
+                <!-- 恵比寿スカイウォーク (動く歩道) -->
+                <path d="M 690 365 L 830 535" stroke="#E5E0D5" stroke-width="12" />
+                <path d="M 690 365 L 830 535" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="6 5" />
+              </g>
+
+              <!-- Road Labels -->
+              <text x="108" y="128" font-size="10" fill="#7D7669" font-weight="600" transform="rotate(55, 108, 128)">旧山手通り</text>
+              <text x="415" y="180" font-size="10" fill="#7D7669" font-weight="600" transform="rotate(-38, 415, 180)">八幡通り</text>
+              <text x="330" y="438" font-size="10" fill="#7D7669" font-weight="600" transform="rotate(-17, 330, 438)">駒沢通り</text>
+              <text x="748" y="465" font-size="9.5" fill="#6F6A60" font-weight="600" transform="rotate(50, 748, 465)">スカイウォーク（動く歩道）</text>
+
+              <!-- Rail Lines -->
+              <g fill="none" stroke-linecap="round">
+                <!-- 東急東横線 -->
+                <path d="M 330 0 L 310 275 L 110 480" stroke="#A6A39B" stroke-width="4" />
+                <path d="M 330 0 L 310 275 L 110 480" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="10 10" />
+                <!-- JR山手線・埼京線 -->
+                <path d="M 590 0 L 665 355 L 760 720" stroke="#7E8D86" stroke-width="5" />
+                <path d="M 590 0 L 665 355 L 760 720" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="11 11" />
+              </g>
+              <text x="336" y="42" font-size="9.5" fill="#78756C" font-weight="700">東急東横線</text>
+              <text x="122" y="458" font-size="9.5" fill="#78756C" font-weight="600">中目黒方面 ↙</text>
+              <text x="606" y="42" font-size="9.5" fill="#5D6B64" font-weight="700">JR山手線・埼京線</text>
+              <text x="772" y="698" font-size="9.5" fill="#5D6B64" font-weight="600">目黒方面 ↓</text>
+
+              <!-- North Guide: Shibuya -->
+              <g transform="translate(500, 30)">
+                <rect x="-86" y="-14" width="172" height="24" rx="12" fill="#FFFFFF" stroke="#D5CCBC" filter="url(#badge-shadow)" />
+                <text x="0" y="2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B3B36">↑ 渋谷駅（徒歩約15分）</text>
+              </g>
+
+              <!-- Compass Rose -->
+              <g transform="translate(56, 650)">
+                <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#D5CCBC" stroke-width="1.2" filter="url(#badge-shadow)" />
+                <line x1="0" y1="12" x2="0" y2="-11" stroke="#1B3B36" stroke-width="2" marker-end="url(#arrow-north)" />
+                <text x="0" y="-16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1B3B36">N</text>
+                <text x="0" y="20" text-anchor="middle" font-size="7" fill="#8A877F">S</text>
+              </g>
+
+              <!-- Route Segments Layer -->
+              <g id="route-paths" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Route 1: 12:00-14:00 Champagne Gold -->
+                <path id="route-morning-base"
+                  d="M 310 275 C 304 242, 286 218, 290 200 C 300 176, 336 178, 358 214 C 382 248, 404 268, 392 306 C 365 344, 284 352, 236 336 C 204 326, 186 276, 168 212"
+                  stroke="#B88B32" stroke-width="4.5" stroke-opacity="0.34" />
+                <path id="route-morning-anim"
+                  d="M 310 275 C 304 242, 286 218, 290 200 C 300 176, 336 178, 358 214 C 382 248, 404 268, 392 306 C 365 344, 284 352, 236 336 C 204 326, 186 276, 168 212"
+                  stroke="#B88B32" stroke-width="3.2" class="route-anim" />
+
+                <!-- Route 2: 15:30-16:50 Sage Teal -->
+                <path id="route-afternoon-base"
+                  d="M 168 212 C 154 198, 146 188, 138 178 C 190 218, 326 296, 452 344 C 520 356, 594 348, 665 355 L 690 365 L 830 535"
+                  stroke="#2D6A5F" stroke-width="4.5" stroke-opacity="0.34" />
+                <path id="route-afternoon-anim"
+                  d="M 168 212 C 154 198, 146 188, 138 178 C 190 218, 326 296, 452 344 C 520 356, 594 348, 665 355 L 690 365 L 830 535"
+                  stroke="#2D6A5F" stroke-width="3.2" class="route-anim" />
+
+                <!-- Route 3: 19:00-21:30 Burgundy -->
+                <path id="route-evening-base"
+                  d="M 830 535 L 690 365 C 698 344, 704 334, 698 322 C 674 344, 632 392, 595 422 C 620 400, 646 376, 665 355"
+                  stroke="#8C2D42" stroke-width="4.5" stroke-opacity="0.34" />
+                <path id="route-evening-anim"
+                  d="M 830 535 L 690 365 C 698 344, 704 334, 698 322 C 674 344, 632 392, 595 422 C 620 400, 646 376, 665 355"
+                  stroke="#8C2D42" stroke-width="3.2" class="route-anim" />
+              </g>
+
+              <!-- Walking Time Mini Badges -->
+              <g font-size="9.5" font-weight="700" text-anchor="middle">
+                <g transform="translate(245, 250)">
+                  <rect x="-28" y="-10" width="56" height="19" rx="9.5" fill="#FBF4E6" stroke="#D9BE87" filter="url(#badge-shadow)" />
+                  <text y="3" fill="#7A5B18">徒歩約6分</text>
+                </g>
+                <g transform="translate(520, 382)">
+                  <rect x="-42" y="-10" width="84" height="19" rx="9.5" fill="#EAF3F1" stroke="#A6CBC3" filter="url(#badge-shadow)" />
+                  <text y="3" fill="#1F534A">徒歩約15〜20分</text>
+                </g>
+                <g transform="translate(768, 434)">
+                  <rect x="-42" y="-10" width="84" height="19" rx="9.5" fill="#F9EDF0" stroke="#D9B2BC" filter="url(#badge-shadow)" />
+                  <text y="3" fill="#7B2438">徒歩約12〜15分</text>
+                </g>
+                <g transform="translate(612, 382)">
+                  <rect x="-28" y="-10" width="56" height="19" rx="9.5" fill="#FFFFFF" stroke="#D5CCBC" filter="url(#badge-shadow)" />
+                  <text y="3" fill="#5A2B36">徒歩約3分</text>
+                </g>
+              </g>
+
+            </g>
+            <!-- Dynamic Pins & Labels Layer (screen space) -->
+            <g id="pins-layer"></g>
+            <g id="labels-layer"></g>
+          </svg>
+          <span class="map-hint" id="map-hint"></span>
+        </div>
+        <div class="peek" id="peek" aria-live="polite"></div>
+
+        <div class="map-footer">
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:var(--forest)"></span>メイン行程(1〜6)</span>
+            <span class="legend-item"><span class="dot" style="background:var(--gold)"></span>買い物・雑貨</span>
+            <span class="legend-item"><span class="dot" style="background:var(--terracotta)"></span>パン屋</span>
+            <span class="legend-item"><span class="dot" style="background:var(--slate)"></span>アート・屋内</span>
+            <span class="legend-item"><span class="dot" style="background:var(--warn)"></span>要確認</span>
+          </div>
+          <span>概略ルートマップです。正確な徒歩ナビは各スポットの「Googleマップで開く」リンクをご活用ください。</span>
+        </div>
+      </section>
+
+      <!-- Right: Schedule, Details & Candidate List -->
+      <aside class="side-panel">
+        <!-- Selected Spot Detail Card -->
+        <div class="card" id="detail-card">
+          <div class="card-header">
+            <span class="card-title">スポット詳細</span>
+            <div class="tour-nav">
+              <button class="tour-btn" id="tour-prev">← 前へ</button>
+              <button class="tour-btn" id="tour-next">次へ →</button>
+            </div>
+          </div>
+          <div class="detail-body" id="detail-body"></div>
+        </div>
+
+        <!-- Schedule & Candidate List Card -->
+        <div class="card">
+          <div class="panel-tabs" role="tablist">
+            <button class="panel-tab active" data-tab="timeline">タイムライン</button>
+            <button class="panel-tab" data-tab="candidates">立ち寄り候補</button>
+            <button class="panel-tab" data-tab="favs">★ 選んだ候補 (<span id="tab-fav-count">0</span>)</button>
+          </div>
+          <div class="list-scroll" id="list-container"></div>
+        </div>
+
+        <!-- Closed / Caution Accordion -->
+        <div class="card">
+          <button class="accordion-btn" id="accordion-toggle" aria-expanded="false">
+            <span>閉店・休業・事前確認リスト（クリックで開閉）</span>
+            <span id="accordion-arrow">▼</span>
+          </button>
+          <div class="accordion-body" id="accordion-body">
+            <ul class="notice-list">
+              <li><strong>空と麦と（代官山）</strong>：2026年2月末で閉店済み。</li>
+              <li><strong>Laekker（レカー／代官山）</strong>：建物建て替えのため2026年6月下旬で現店舗営業終了。</li>
+              <li><strong>フレンチレストラン「シェ・リュイ」（代官山）</strong>：店舗建て替え工事のため2026年8月17日から一時休業中（2027年9月再開予定）。※パン・洋菓子の「代官山シェ・リュイ」（代官山本店・代官山アドレス店）は別店舗で営業継続表記。</li>
+              <li><strong>Analog cafe/lounge Tokyo（恵比寿）</strong>：予約サイト・公式情報に「全席喫煙可／喫煙席あり（20歳未満は禁煙席のみ）」の記載あり。煙が苦手な場合は禁煙席・分煙状況を事前確認推奨。</li>
+              <li><strong>ZAPADY-DOO 代官山</strong>：公式店舗ページに「木曜定休」の記載あり（過去記事に無休表記あり）。12/24(木)訪問時は事前確認推奨。</li>
+              <li><strong>ガーデンプレイス補足</strong>：センタープラザの営業時間は10:00〜20:00。年末年始の特別営業や臨時休業が入る可能性があるため、当日は公式SNS等もあわせてご確認ください。</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "daikanyama_ebisu_xmas_favs_v1";
+
+      const SPOTS = [
+        // MAIN ITINERARY (1-6)
+        {
+          id: "m1",
+          kind: "main",
+          step: 1,
+          timeSlot: "morning",
+          timeText: "12:00",
+          name: "集合：代官山駅",
+          area: "東急東横線 代官山駅",
+          hours: "12:00 集合",
+          reserved: false,
+          x: 310,
+          y: 275,
+          labelOffset: { x: 0, y: -26 },
+          desc: "代官山駅集合ならそのままフォレストゲート〜駅東〜旧山手通り（ヒルサイドテラス）を散歩しながら買い物。渋谷駅集合の場合は徒歩約15分で代官山方面へ。",
+          query: "代官山駅"
+        },
+        {
+          id: "m2",
+          kind: "main",
+          step: 2,
+          timeSlot: "afternoon",
+          timeText: "14:00–15:30",
+          name: "ランチ：IVY PLACE",
+          area: "代官山T-SITE内（猿楽町16-15付近／代官山駅 徒歩約6分）",
+          hours: "14:00 予約済",
+          reserved: true,
+          x: 168,
+          y: 212,
+          labelOffset: { x: 0, y: 31 },
+          desc: "緑に囲まれた一軒家ダイニングでクリスマスランチ。19:30の夜カフェで手作りケーキを楽しむため、ランチは食事系アラカルト（前菜・パスタ・ピザ・肉/魚料理）を中心にシェアし、甘いものは夜にとっておくのがおすすめ。",
+          query: "IVY PLACE 代官山"
+        },
+        {
+          id: "m3",
+          kind: "main",
+          step: 3,
+          timeSlot: "afternoon",
+          timeText: "15:30–16:30",
+          name: "代官山 T-SITE（蔦屋書店）",
+          area: "代官山T-SITE（IVY PLACE同一敷地内）",
+          hours: "書店フロア 9:00〜22:00（12/30まで通常営業）",
+          reserved: false,
+          x: 138,
+          y: 178,
+          labelOffset: { x: 0, y: -25 },
+          desc: "同じ敷地内の蔦屋書店でアート本やデザイン雑貨を眺めながら食後の散歩。16:30に恵比寿ガーデンプレイスへ向けて出発（徒歩約15〜20分・日没16:30頃のマジックアワー移動）。",
+          query: "代官山 蔦屋書店"
+        },
+        {
+          id: "m4",
+          kind: "main",
+          step: 4,
+          timeSlot: "evening",
+          timeText: "16:50–19:00",
+          name: "恵比寿ガーデンプレイス イルミ",
+          area: "センタープラザ・時計広場・シャトー広場",
+          hours: "センタープラザ 10:00〜20:00",
+          reserved: false,
+          x: 830,
+          y: 535,
+          labelOffset: { x: 0, y: 32 },
+          desc: "世界最大級のバカラシャンデリアと時計広場の巨大クリスマスツリーを鑑賞。クリスマスマルシェでホットドリンクをシェアしたり、寒くなったら屋内施設（写真美術館・YEBISU BREWERY・展望ロビー）を挟んだりすると快適。",
+          query: "恵比寿ガーデンプレイス"
+        },
+        {
+          id: "m5",
+          kind: "main",
+          step: 5,
+          timeSlot: "evening",
+          timeText: "19:30–21:30",
+          name: "夜カフェ：Analog cafe/lounge Tokyo",
+          area: "恵比寿駅西口 徒歩約3分（ガーデンプレイスから徒歩約12〜15分）",
+          hours: "19:30 予約済",
+          reserved: true,
+          x: 595,
+          y: 422,
+          labelOffset: { x: -42, y: 30 },
+          desc: "照明を落としたアンティークソファの秘密基地空間で締めくくり。手作りケーキや季節のスイーツ、温かいドリンク・カクテルでゆっくり過ごす。",
+          note: "要事前確認：全席喫煙可／喫煙席あり（20歳未満禁煙席のみ）の記載あり。煙が苦手な場合は店舗へ現在の禁煙席・分煙状況を確認推奨。",
+          query: "Analog cafe lounge Tokyo 恵比寿"
+        },
+        {
+          id: "m6",
+          kind: "main",
+          step: 6,
+          timeSlot: "evening",
+          timeText: "21:30",
+          name: "帰路へ：恵比寿駅",
+          area: "JR・東京メトロ 恵比寿駅（西口から徒歩約3分）",
+          hours: "終電まで",
+          reserved: false,
+          x: 665,
+          y: 355,
+          labelOffset: { x: 0, y: -26 },
+          desc: "夜カフェから駅西口まですぐ。寒い夜道も長く歩かずスマートに帰宅。",
+          query: "恵比寿駅"
+        },
+
+        // CANDIDATES: 12:00-14:00 (morning)
+        {
+          id: "c1",
+          kind: "shop",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "ジョー マローン ロンドン 代官山",
+          area: "代官山町20-23 フォレストゲート代官山 1F",
+          hours: "11:00〜20:00（施設に準ずる）",
+          x: 290,
+          y: 200,
+          labelOffset: { x: -12, y: -18 },
+          desc: "香り選びやギフトラッピングを相談できるコンセプトショップ。",
+          query: "ジョー マローン ロンドン 代官山"
+        },
+        {
+          id: "c2",
+          kind: "shop",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "SOLSO HOME DAIKANYAMA",
+          area: "代官山町20-23 フォレストゲート代官山",
+          hours: "平日11:00〜19:00・休日10:00〜19:00",
+          x: 326,
+          y: 178,
+          labelOffset: { x: 16, y: -18 },
+          desc: "おしゃれな観葉植物や鉢が揃うグリーンショップ。",
+          query: "SOLSO HOME DAIKANYAMA"
+        },
+        {
+          id: "c3",
+          kind: "bakery",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "Et Nunc Daikanyama",
+          area: "フォレストゲート代官山 MAIN棟1F",
+          hours: "9:30〜18:30（2026年は12/30まで営業予定）",
+          x: 358,
+          y: 214,
+          labelOffset: { x: 26, y: -16 },
+          desc: "パレスホテル東京運営会社が手掛けるブーランジュリー。国産小麦クロワッサンや「チャバタあんばた」が人気。",
+          query: "Et Nunc Daikanyama"
+        },
+        {
+          id: "c4",
+          kind: "bakery",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "Doré by Charles-Henry",
+          area: "恵比寿西1-35-14（代官山駅すぐ）",
+          hours: "9:00〜19:00（無休または不定休・公式Instagram確認推奨）",
+          x: 394,
+          y: 256,
+          labelOffset: { x: 30, y: -16 },
+          desc: "2026年7月オープン。「シャルルアンリ」が手掛けるクロワッサン専門店。",
+          query: "Dore by Charles-Henry 代官山"
+        },
+        {
+          id: "c5",
+          kind: "shop",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "LE LABO 代官山",
+          area: "恵比寿西1-35-2",
+          hours: "11:00〜20:00（キャッシュレス決済のみ）",
+          x: 392,
+          y: 306,
+          labelOffset: { x: 18, y: 21 },
+          desc: "2025年7月リニューアル。ハンドケア・ボディケアやフレグランス。",
+          query: "LE LABO 代官山"
+        },
+        {
+          id: "c6",
+          kind: "shop",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "代官山 クリスマスカンパニー",
+          area: "猿楽町29-10（ヒルサイドテラス）",
+          hours: "11:00〜19:00（2026年12/26まで無休）",
+          x: 240,
+          y: 172,
+          labelOffset: { x: -18, y: -18 },
+          desc: "一年中クリスマス雑貨を扱う代官山の名店。オーナメントや小物が充実。",
+          query: "代官山 クリスマスカンパニー"
+        },
+        {
+          id: "c7",
+          kind: "shop",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "THE CONRAN SHOP 代官山店",
+          area: "猿楽町18-8（ヒルサイドテラスF棟）",
+          hours: "月〜金・日 11:00〜18:00／土 11:00〜19:00（水曜定休）",
+          x: 236,
+          y: 336,
+          labelOffset: { x: 24, y: 20 },
+          desc: "洗練されたインテリア・食器・暮らしの雑貨。木・金は営業日。",
+          query: "THE CONRAN SHOP 代官山店"
+        },
+        {
+          id: "c8",
+          kind: "shop",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "minä perhonen 代官山店",
+          area: "猿楽町18-12",
+          hours: "11:00〜19:00（無休／近隣のmateriaaliは水曜定休）",
+          x: 194,
+          y: 306,
+          labelOffset: { x: -26, y: -17 },
+          desc: "テキスタイル・雑貨・ファッションの名店。",
+          query: "minä perhonen 代官山店"
+        },
+        {
+          id: "c9",
+          kind: "bakery",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "HILLSIDE PANTRY DAIKANYAMA",
+          area: "猿楽町18-12（ヒルサイドテラスG棟 B1）",
+          hours: "10:00〜19:00（水曜定休）",
+          x: 196,
+          y: 356,
+          labelOffset: { x: -20, y: 21 },
+          desc: "天然酵母・AOPバターのクロワッサンと輸入食材・お菓子。木・金は営業日。",
+          query: "HILLSIDE PANTRY DAIKANYAMA"
+        },
+        {
+          id: "c10",
+          kind: "warn",
+          timeSlot: "morning",
+          timeText: "12:00–14:00 動線",
+          name: "ZAPADY-DOO 代官山",
+          area: "恵比寿西1-33-15",
+          hours: "11:00〜20:00",
+          x: 434,
+          y: 290,
+          labelOffset: { x: 24, y: -16 },
+          desc: "ダルトン系列の人気雑貨店。",
+          note: "注意：公式店舗ページに「木曜定休」記載あり（過去記事に無休表記あり）。12/24(木)訪問時は事前確認推奨。",
+          query: "ZAPADY-DOO 代官山"
+        },
+
+        // CANDIDATES: 15:30-16:50 (afternoon)
+        {
+          id: "c11",
+          kind: "bakery",
+          timeSlot: "afternoon",
+          timeText: "15:30–16:50 動線",
+          name: "プリンチ 代官山T-SITE",
+          area: "代官山T-SITE N-4棟1F",
+          hours: "7:00〜20:00（12/30まで通常営業）",
+          x: 112,
+          y: 222,
+          labelOffset: { x: -16, y: 20 },
+          desc: "本格イタリアンベーカリー。昼にパン屋を逃した場合のテイクアウトに最適。",
+          query: "プリンチ 代官山T-SITE"
+        },
+        {
+          id: "c12",
+          kind: "art",
+          timeSlot: "afternoon",
+          timeText: "15:30–16:50 動線",
+          name: "LURF GALLERY",
+          area: "猿楽町28-13（T-SITE近く）",
+          hours: "11:00〜19:00（12月休廊日：12/14〜18、12/30〜1/6）",
+          x: 264,
+          y: 232,
+          labelOffset: { x: 0, y: -18 },
+          desc: "アート鑑賞とグッズ閲覧ができる落ち着いたギャラリー。",
+          query: "LURF GALLERY 代官山"
+        },
+        {
+          id: "c13",
+          kind: "bakery",
+          timeSlot: "afternoon",
+          timeText: "15:30–16:50 動線",
+          name: "THE CITY BAKERY 代官山",
+          area: "恵比寿西1-31-18",
+          hours: "7:30〜19:00（12/30まで通常営業）",
+          x: 452,
+          y: 344,
+          labelOffset: { x: 10, y: 20 },
+          desc: "代官山と恵比寿の中間にあるベーカリー。帰り際の買い足しにも便利。",
+          query: "THE CITY BAKERY 代官山"
+        },
+        {
+          id: "c14",
+          kind: "shop",
+          timeSlot: "afternoon",
+          timeText: "15:30–16:50 動線",
+          name: "SHOLAYERED 恵比寿本店",
+          area: "恵比寿西1-16-2",
+          hours: "11:00〜18:30",
+          x: 545,
+          y: 316,
+          labelOffset: { x: 0, y: -18 },
+          desc: "香りを重ねて選べるフレグランスショップ。移動途中に寄りやすい。",
+          query: "SHOLAYERED 恵比寿本店"
+        },
+
+        // CANDIDATES: 16:50-19:30 (evening)
+        {
+          id: "c15",
+          kind: "shop",
+          timeSlot: "evening",
+          timeText: "16:50–19:30 動線",
+          name: "クリスマスマルシェ & GOOD MUSIC TERRACE",
+          area: "時計広場・シャトー広場",
+          hours: "2026年12/25(金)まで。マルシェ平日17:00〜20:00（土日祝12:00〜20:00）／GOOD MUSIC TERRACE平日17:30〜20:00（土日祝15:00〜20:00）",
+          x: 808,
+          y: 488,
+          labelOffset: { x: -16, y: -19 },
+          desc: "雑貨「Editorial」、クレープ「PÄRLA」、スープ「HAULER」、揚げドーナツ「ベニエ」など。",
+          query: "恵比寿ガーデンプレイス 時計広場"
+        },
+        {
+          id: "c16",
+          kind: "art",
+          timeSlot: "evening",
+          timeText: "16:50–19:30 動線",
+          name: "YEBISU BREWERY TOKYO",
+          area: "恵比寿ガーデンプレイス内",
+          hours: "平日12:00〜20:00・土日祝11:00〜19:00（火曜定休・予約不要・キャッシュレス決済のみ）",
+          x: 902,
+          y: 520,
+          labelOffset: { x: 0, y: -18 },
+          desc: "屋内で暖まりながらヱビスビールの世界観や限定ビールを楽しめる。",
+          query: "YEBISU BREWERY TOKYO"
+        },
+        {
+          id: "c17",
+          kind: "art",
+          timeSlot: "evening",
+          timeText: "16:50–19:30 動線",
+          name: "東京都写真美術館",
+          area: "恵比寿ガーデンプレイス内",
+          hours: "通常10:00〜18:00、木曜・金曜は20:00まで開館（最終入館は閉館30分前）",
+          x: 902,
+          y: 588,
+          labelOffset: { x: 0, y: 20 },
+          desc: "24日(木)・25日(金)なら夕方以降も鑑賞可能。ミュージアムショップだけの利用も可。",
+          query: "東京都写真美術館"
+        },
+        {
+          id: "c18",
+          kind: "art",
+          timeSlot: "evening",
+          timeText: "16:50–19:30 動線",
+          name: "タワー38F・39F SKY LOUNGE",
+          area: "恵比寿ガーデンプレイスタワー",
+          hours: "展望ロビー",
+          x: 825,
+          y: 622,
+          labelOffset: { x: 0, y: 21 },
+          desc: "高層階から夜景を一望できる穴場。",
+          query: "恵比寿ガーデンプレイスタワー SKY LOUNGE"
+        },
+        {
+          id: "c19",
+          kind: "shop",
+          timeSlot: "evening",
+          timeText: "16:50–19:30 動線",
+          name: "アトレ恵比寿 本館5F",
+          area: "JR恵比寿駅直結",
+          hours: "10:00〜20:00（2026年4月1日以降）",
+          x: 698,
+          y: 322,
+          labelOffset: { x: 30, y: -18 },
+          desc: "CLASKA Gallery & Shop \"DO\"（2026年4月1日オープン）、中川政七商店（公式10:00〜20:00・プレス21:00表記あり）、イッタラ、ete、バースデイ・バー、アフタヌーンティー・ギフト＆リビング、イセタン ミラー、有隣堂など。",
+          query: "アトレ恵比寿 本館"
+        }
+      ];
+
+      const CAT_META = {
+        main: { label: "メイン行程", color: "#1B3B36", badgeClass: "badge-main" },
+        shop: { label: "買い物・雑貨", color: "#B88B32", badgeClass: "badge-shop" },
+        bakery: { label: "パン屋", color: "#C86D44", badgeClass: "badge-bakery" },
+        art: { label: "アート・屋内", color: "#4A6482", badgeClass: "badge-art" },
+        warn: { label: "要確認", color: "#A85B18", badgeClass: "badge-warn" }
+      };
+
+      const SLOT_COLOR = {
+        morning: "#B88B32",
+        afternoon: "#2D6A5F",
+        evening: "#8C2D42"
+      };
+
+      // State
+      const state = {
+        date: "24",
+        timeFilter: "all",
+        cats: { main: true, shop: true, bakery: true, art: true, warn: true },
+        showAllLabels: false,
+        selectedId: "m1",
+        hoveredId: null,
+        panelTab: "timeline",
+        favs: loadFavs(),
+        cam: { x: 0, y: 0, scale: 1 }
+      };
+
+      function loadFavs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveFavs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.favs));
+        } catch (e) {}
+      }
+
+      function toggleFav(id) {
+        const idx = state.favs.indexOf(id);
+        if (idx >= 0) {
+          state.favs.splice(idx, 1);
+        } else {
+          state.favs.push(id);
+        }
+        saveFavs();
+        renderFavCounts();
+        renderDetail();
+        renderList();
+        renderMapPins();
+        toast(idx >= 0 ? "行く予定リストから外しました" : "★ 行く予定リストに追加しました");
+      }
+
+      function getSpotById(id) {
+        return SPOTS.find((s) => s.id === id) || SPOTS[0];
+      }
+
+      function getMainSpots() {
+        return SPOTS.filter((s) => s.kind === "main").sort((a, b) => a.step - b.step);
+      }
+
+      function isSpotVisible(s) {
+        if (!state.cats[s.kind]) return false;
+        if (state.timeFilter !== "all" && s.timeSlot !== state.timeFilter) return false;
+        return true;
+      }
+
+      function getPinIconSVG(kind) {
+        if (kind === "shop") {
+          return `<path d="M-4,-1.5 L4,-1.5 L4.6,4.5 L-4.6,4.5 Z M-2,-1.5 C-2,-4.2 2,-4.2 2,-1.5" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linejoin="round"/>`;
+        }
+        if (kind === "bakery") {
+          return `<path d="M-4.5,1 C-4.5,-2.5 -1.5,-4 0,-4 C1.5,-4 4.5,-2.5 4.5,1 C4.5,2.6 2.8,3.4 0,3.4 C-2.8,3.4 -4.5,2.6 -4.5,1 Z" fill="none" stroke="#FFFFFF" stroke-width="1.35"/><path d="M-1.5,-3.2 L-0.5,2.8 M1.5,-3.2 L0.5,2.8" stroke="#FFFFFF" stroke-width="1"/>`;
+        }
+        if (kind === "art") {
+          return `<rect x="-4" y="-3.5" width="8" height="7" rx="1" fill="none" stroke="#FFFFFF" stroke-width="1.3"/><path d="M-2.8,2 L-0.6,-0.5 L1.1,1.2 L2.8,-0.8" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>`;
+        }
+        if (kind === "warn") {
+          return `<path d="M0,-4.5 L0,1.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="3.6" r="1" fill="#FFFFFF"/>`;
+        }
+        return "";
+      }
+
+      // Camera: screen = world * scale + offset
+      let view = { w: 1000, h: 720 };
+      let fitScale = 1;
+      let camAnim = 0;
+
+      function pinScale() {
+        return Math.max(0.8, Math.min(1.3, Math.sqrt(state.cam.scale)));
+      }
+      function toScreen(s) {
+        return { x: s.x * state.cam.scale + state.cam.x, y: s.y * state.cam.scale + state.cam.y };
+      }
+      function applyCamera() {
+        document.getElementById("map-camera").setAttribute("transform",
+          `translate(${state.cam.x}, ${state.cam.y}) scale(${state.cam.scale})`);
+        const k = pinScale();
+        document.querySelectorAll("#pins-layer .pin-group").forEach((g) => {
+          const p = toScreen(getSpotById(g.dataset.id));
+          g.setAttribute("transform", `translate(${p.x}, ${p.y}) scale(${k})`);
+        });
+        document.getElementById("map-viewport").classList.toggle("zoomed", state.cam.scale > fitScale * 1.08);
+        renderMapLabelsOnly();
+      }
+      function moveCamera(target) {
+        cancelAnimationFrame(camAnim);
+        const from = { ...state.cam };
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          state.cam = target; applyCamera(); return;
+        }
+        const t0 = performance.now();
+        const tick = (now) => {
+          const p = Math.min(1, (now - t0) / 380);
+          const e = 1 - Math.pow(1 - p, 3);
+          state.cam = {
+            x: from.x + (target.x - from.x) * e,
+            y: from.y + (target.y - from.y) * e,
+            scale: from.scale + (target.scale - from.scale) * e
+          };
+          applyCamera();
+          if (p < 1) camAnim = requestAnimationFrame(tick);
+        };
+        camAnim = requestAnimationFrame(tick);
+      }
+      function boxCamera(x0, y0, x1, y1, maxScale) {
+        const scale = Math.min(view.w / (x1 - x0), view.h / (y1 - y0), maxScale);
+        return { scale, x: view.w / 2 - (x0 + x1) / 2 * scale, y: view.h / 2 - (y0 + y1) / 2 * scale };
+      }
+      function fitCamera() {
+        const narrow = view.w < 640;
+        if (state.timeFilter === "all") {
+          return narrow ? boxCamera(90, 110, 940, 660, 2) : boxCamera(0, 0, 1000, 720, 2);
+        }
+        const pts = SPOTS.filter((s) => s.timeSlot === state.timeFilter && state.cats[s.kind]);
+        if (!pts.length) return boxCamera(0, 0, 1000, 720, 2);
+        const xs = pts.map((s) => s.x), ys = pts.map((s) => s.y);
+        return boxCamera(Math.min(...xs) - 55, Math.min(...ys) - 60, Math.max(...xs) + 55, Math.max(...ys) + 60, narrow ? 1.3 : 2);
+      }
+      function resetView(animate) {
+        const c = fitCamera();
+        fitScale = c.scale;
+        if (animate) moveCamera(c); else { state.cam = c; applyCamera(); }
+      }
+      function focusSpot(id) {
+        const s = getSpotById(id);
+        const p = toScreen(s);
+        const inside = p.x > 40 && p.x < view.w - 40 && p.y > 40 && p.y < view.h - 40;
+        const want = view.w < 640 ? Math.max(state.cam.scale, 0.85) : state.cam.scale;
+        if (inside && want === state.cam.scale) return;
+        moveCamera({ scale: want, x: view.w / 2 - s.x * want, y: view.h / 2 - s.y * want });
+      }
+
+      function updateRouteHighlights() {
+        const slots = ["morning", "afternoon", "evening"];
+        slots.forEach((slot) => {
+          const base = document.getElementById(`route-${slot}-base`);
+          const anim = document.getElementById(`route-${slot}-anim`);
+          const active = state.timeFilter === "all" || state.timeFilter === slot;
+          base.style.opacity = active ? "0.42" : "0.09";
+          anim.style.opacity = active ? (state.timeFilter === slot ? "1" : "0.78") : "0.08";
+          anim.setAttribute("stroke-width", state.timeFilter === slot ? "4" : "3.1");
+        });
+      }
+
+      function renderMapPins() {
+        const pinsLayer = document.getElementById("pins-layer");
+        const labelsLayer = document.getElementById("labels-layer");
+        pinsLayer.innerHTML = "";
+        labelsLayer.innerHTML = "";
+
+        const ns = "http://www.w3.org/2000/svg";
+        const createEl = (tag, attrs) => {
+          const el = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+          return el;
+        };
+
+        // Render candidates first, then main pins on top
+        const ordered = [...SPOTS].sort((a, b) => (a.kind === "main" ? 1 : -1) - (b.kind === "main" ? 1 : -1));
+
+        ordered.forEach((s) => {
+          const visible = isSpotVisible(s);
+          const isSelected = state.selectedId === s.id;
+          const isHovered = state.hoveredId === s.id;
+          const isFav = state.favs.includes(s.id);
+          const g = createEl("g", {
+            class: `pin-group${visible ? "" : " dimmed"}`,
+            transform: `translate(${toScreen(s).x}, ${toScreen(s).y}) scale(${pinScale()})`,
+            "data-id": s.id,
+            tabindex: visible ? "0" : "-1",
+            role: "button",
+            "aria-label": `${s.timeText} ${s.name}`
+          });
+
+          const fillColor = s.kind === "main" ? SLOT_COLOR[s.timeSlot] : CAT_META[s.kind].color;
+          const r = s.kind === "main" ? 14 : 9.5;
+
+          if (isSelected) {
+            g.appendChild(createEl("circle", {
+              r: r + 2,
+              fill: "none",
+              stroke: fillColor,
+              "stroke-width": "2.6",
+              class: "pin-pulse"
+            }));
+          }
+
+          if (isFav && s.kind !== "main") {
+            g.appendChild(createEl("circle", {
+              r: r + 3.5,
+              fill: "none",
+              stroke: "#B88B32",
+              "stroke-width": "2",
+              "stroke-dasharray": "3 2"
+            }));
+          }
+
+          const circle = createEl("circle", {
+            r: isSelected ? r + 1.5 : r,
+            fill: fillColor,
+            stroke: "#FFFFFF",
+            "stroke-width": isSelected ? "2.8" : "2",
+            filter: "url(#pin-shadow)"
+          });
+          g.appendChild(circle);
+          g.appendChild(createEl("circle", { r: 18, fill: "transparent" }));
+
+          if (s.kind === "main") {
+            const t = createEl("text", {
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": "12",
+              "font-weight": "800",
+              fill: "#FFFFFF"
+            });
+            t.textContent = String(s.step);
+            g.appendChild(t);
+
+            if (s.reserved) {
+              const badgeG = createEl("g", { transform: "translate(12, -13)" });
+              badgeG.appendChild(createEl("rect", {
+                x: -14, y: -7, width: 28, height: 13, rx: 6.5,
+                fill: "#8C2D42", stroke: "#FFFFFF", "stroke-width": "1.2"
+              }));
+              const bt = createEl("text", {
+                "text-anchor": "middle",
+                "dominant-baseline": "central",
+                "font-size": "7.5",
+                "font-weight": "700",
+                fill: "#FFFFFF"
+              });
+              bt.textContent = "予約";
+              badgeG.appendChild(bt);
+              g.appendChild(badgeG);
+            }
+          } else {
+            const iconWrap = createEl("g");
+            iconWrap.innerHTML = getPinIconSVG(s.kind);
+            g.appendChild(iconWrap);
+          }
+
+          g.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectSpot(s.id, true);
+          });
+          g.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            selectSpot(s.id, true);
+            document.querySelector(`.pin-group[data-id="${s.id}"]`).focus();
+          });
+          g.addEventListener("mouseenter", () => {
+            state.hoveredId = s.id;
+            renderMapLabelsOnly();
+          });
+          g.addEventListener("mouseleave", () => {
+            if (state.hoveredId === s.id) state.hoveredId = null;
+            renderMapLabelsOnly();
+          });
+
+          pinsLayer.appendChild(g);
+        });
+
+        renderMapLabelsOnly();
+      }
+
+      function renderMapLabelsOnly() {
+        const labelsLayer = document.getElementById("labels-layer");
+        labelsLayer.innerHTML = "";
+        const ns = "http://www.w3.org/2000/svg";
+        const createEl = (tag, attrs) => {
+          const el = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+          return el;
+        };
+
+        const k = pinScale();
+        const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+        const taken = SPOTS.filter(isSpotVisible).map((s) => {
+          const p = toScreen(s), r = (s.kind === "main" ? 15 : 10) * k;
+          return { id: s.id, x0: p.x - r, x1: p.x + r, y0: p.y - r, y1: p.y + r };
+        });
+        const rank = (s) => s.id === state.selectedId ? 0 : s.id === state.hoveredId ? 1 : s.kind === "main" ? 2 : 3;
+
+        [...SPOTS].sort((a, b) => rank(a) - rank(b)).forEach((s) => {
+          if (!isSpotVisible(s)) return;
+          const isSelected = state.selectedId === s.id;
+          const isHovered = state.hoveredId === s.id;
+          const shouldShow = s.kind === "main" || state.showAllLabels || isSelected || isHovered;
+          if (!shouldShow) return;
+
+          const shortName = s.name
+            .replace("クリスマスマルシェ & GOOD MUSIC TERRACE", "クリスマスマルシェ")
+            .replace("夜カフェ：Analog cafe/lounge Tokyo", "Analog cafe/lounge")
+            .replace("恵比寿ガーデンプレイス イルミ", "恵比寿GPイルミ")
+            .replace("代官山 クリスマスカンパニー", "クリスマスカンパニー")
+            .replace("THE CONRAN SHOP 代官山店", "CONRAN SHOP")
+            .replace("HILLSIDE PANTRY DAIKANYAMA", "HILLSIDE PANTRY")
+            .replace("SOLSO HOME DAIKANYAMA", "SOLSO HOME")
+            .replace("ジョー マローン ロンドン 代官山", "ジョー マローン")
+            .replace("タワー38F・39F SKY LOUNGE", "SKY LOUNGE (38-39F)");
+
+          const labelText = s.kind === "main" ? `${s.timeText.split("–")[0]} ${shortName}` : shortName;
+          const fs = s.kind === "main" ? 11 : 10.5;
+          let chars = 0;
+          for (const c of labelText) chars += c.charCodeAt(0) < 128 ? 0.62 : 1;
+          const width = chars * fs + 16;
+
+          const p = toScreen(s);
+          if (p.x < -10 || p.x > view.w + 10 || p.y < -10 || p.y > view.h + 10) return;
+          const gap = (s.kind === "main" ? 15 : 10) * k + 13;
+          const dir = s.labelOffset && s.labelOffset.y > 0 ? 1 : -1;
+          const side = width / 2 + gap - 8;
+          const candidates = [
+            [0, dir * gap], [0, -dir * gap], [side, 0], [-side, 0],
+            [width / 2, dir * gap], [-width / 2, dir * gap], [width / 2, -dir * gap], [-width / 2, -dir * gap],
+            [0, dir * (gap + 22)], [0, -dir * (gap + 22)]
+          ].map(([dx, dy]) => {
+            const x = Math.max(width / 2 + 4, Math.min(view.w - width / 2 - 4, p.x + dx));
+            const y = Math.max(13, Math.min(view.h - 13, p.y + dy));
+            return { x, y, x0: x - width / 2, x1: x + width / 2, y0: y - 10, y1: y + 10 };
+          });
+          let spot = candidates.find((c) => !taken.some((t) => overlaps(c, t)));
+          if (!spot) {
+            if (!isSelected && !isHovered) return;
+            spot = candidates[0];
+          }
+          taken.push(spot);
+
+          const lg = createEl("g", { class: "pin-label-box", transform: `translate(${spot.x}, ${spot.y})` });
+          lg.addEventListener("click", () => selectSpot(s.id, true));
+          lg.appendChild(createEl("rect", {
+            x: -width / 2, y: -10, width, height: 20, rx: 10,
+            fill: isSelected ? "#1B3B36" : "#FFFFFF",
+            stroke: isSelected ? "#1B3B36" : (s.kind === "warn" ? "#D79A5A" : "#D5CCBC"),
+            "stroke-width": "1.1",
+            filter: "url(#badge-shadow)",
+            opacity: isHovered || isSelected ? "1" : "0.95"
+          }));
+          const txt = createEl("text", {
+            "text-anchor": "middle", "dominant-baseline": "central",
+            "font-size": fs, "font-weight": "700",
+            fill: isSelected ? "#FFFFFF" : "#1F2421"
+          });
+          txt.textContent = labelText;
+          lg.appendChild(txt);
+          labelsLayer.appendChild(lg);
+        });
+      }
+
+      function renderDetail() {
+        const s = getSpotById(state.selectedId);
+        const body = document.getElementById("detail-body");
+        const meta = CAT_META[s.kind];
+        const isFav = state.favs.includes(s.id);
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query || s.name)}`;
+
+        let extraDateNote = "";
+        if (s.id === "c10" && state.date === "24") {
+          extraDateNote = `<div class="detail-note">12/24(木)選択中：公式店舗ページに木曜定休の記載があります。立ち寄り前に営業可否をご確認ください。</div>`;
+        } else if (s.id === "c17") {
+          extraDateNote = `<div class="detail-note" style="background:var(--slate-soft);border-color:#C5D3E2;color:#2E4966;">12/${state.date}(${state.date === "24" ? "木" : "金"})は<strong>20:00まで開館</strong>（最終入館19:30）。夕方以降もゆっくり鑑賞できます。</div>`;
+        } else if (s.id === "c15") {
+          extraDateNote = `<div class="detail-note" style="background:var(--gold-soft);border-color:#E5D4AE;color:#6B4F14;">12/${state.date}(${state.date === "24" ? "木" : "金"})のマルシェは<strong>17:00〜20:00</strong>、GOOD MUSIC TERRACEは<strong>17:30〜20:00</strong>開催です。</div>`;
+        }
+
+        body.innerHTML = `
+          <div class="detail-badges">
+            <span class="badge ${meta.badgeClass}">${meta.label}</span>
+            ${s.kind === "main" ? `<span class="badge badge-main">${s.timeText}</span>` : `<span class="badge" style="background:var(--surface-soft);color:var(--text-muted);">${s.timeText}</span>`}
+            ${s.reserved ? `<span class="badge badge-reserved">予約済</span>` : ""}
+          </div>
+          <h2 class="detail-name">${s.kind === "main" ? `[${s.step}] ` : ""}${s.name}</h2>
+          <div class="detail-meta">
+            <div><strong>場所：</strong>${s.area}</div>
+            ${s.hours ? `<div><strong>時間：</strong>${s.hours}</div>` : ""}
+          </div>
+          <p class="detail-desc">${s.desc}</p>
+          ${s.note ? `<div class="detail-note">${s.note}</div>` : ""}
+          ${extraDateNote}
+          <div class="detail-actions">
+            <a class="btn-primary" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">
+              Googleマップで開く ↗
+            </a>
+            <a class="btn-primary alt" href="${dirUrl(s)}" target="_blank" rel="noopener noreferrer">現在地から徒歩ルート ↗</a>
+            ${s.kind !== "main" ? `
+              <button class="btn-ghost ${isFav ? "starred" : ""}" id="detail-fav-btn">
+                ${isFav ? "★ 行く予定リストから外す" : "☆ 行く予定に追加"}
+              </button>
+            ` : ""}
+          </div>
+        `;
+
+        const favBtn = document.getElementById("detail-fav-btn");
+        if (favBtn) {
+          favBtn.addEventListener("click", () => toggleFav(s.id));
+        }
+        renderPeek(s, mapsUrl, extraDateNote);
+        renderSteps();
+      }
+
+      function renderList() {
+        const container = document.getElementById("list-container");
+        container.innerHTML = "";
+
+        let items = [];
+        if (state.panelTab === "timeline") {
+          items = getMainSpots();
+          if (state.timeFilter !== "all") {
+            items = items.filter((s) => s.timeSlot === state.timeFilter);
+          }
+        } else if (state.panelTab === "candidates") {
+          items = SPOTS.filter((s) => s.kind !== "main" && isSpotVisible(s));
+        } else {
+          items = SPOTS.filter((s) => state.favs.includes(s.id));
+        }
+
+        if (!items.length) {
+          container.innerHTML = `<div class="empty-state">${
+            state.panelTab === "favs"
+              ? "まだ★を付けた候補がありません。<br>マップまたは「立ち寄り候補」タブから気になるお店に★を付けてください。"
+              : "現在のフィルター条件に一致するスポットがありません。"
+          }</div>`;
+          return;
+        }
+
+        if (state.panelTab === "candidates" || state.panelTab === "favs") {
+          const groups = [
+            { slot: "morning", label: "12:00〜14:00 代官山駅〜IVY PLACE動線" },
+            { slot: "afternoon", label: "15:30〜16:50 IVY PLACE〜恵比寿GP動線" },
+            { slot: "evening", label: "16:50〜19:30 恵比寿GP〜夜カフェ直前" }
+          ];
+          groups.forEach((grp) => {
+            const grpItems = items.filter((s) => s.timeSlot === grp.slot);
+            if (!grpItems.length) return;
+            const div = document.createElement("div");
+            div.className = "section-divider";
+            div.textContent = grp.label;
+            container.appendChild(div);
+            grpItems.forEach((s) => container.appendChild(createSpotItem(s)));
+          });
+        } else {
+          items.forEach((s) => container.appendChild(createSpotItem(s)));
+        }
+        if (state.panelTab === "favs" && location.protocol.startsWith("http")) {
+          const b = document.createElement("button");
+          b.className = "btn-ghost share-btn";
+          b.textContent = "この候補リストを共有する（リンク）";
+          b.addEventListener("click", shareFavs);
+          container.appendChild(b);
+        }
+      }
+
+      function createSpotItem(s) {
+        const el = document.createElement("div");
+        const isSelected = state.selectedId === s.id;
+        el.className = `spot-item${isSelected ? ` selected selected-${s.timeSlot}` : ""}`;
+        el.setAttribute("data-list-id", s.id);
+
+        const isFav = state.favs.includes(s.id);
+        const dotColor = s.kind === "main" ? SLOT_COLOR[s.timeSlot] : CAT_META[s.kind].color;
+        const warnTag = (s.id === "c10" && state.date === "24")
+          ? `<span class="badge badge-warn">木曜定休注意</span>`
+          : (s.reserved ? `<span class="badge badge-reserved">予約済</span>` : "");
+
+        el.innerHTML = `
+          <span class="step-num" style="background:${dotColor}">${s.kind === "main" ? s.step : "•"}</span>
+          <div class="spot-content">
+            <div class="spot-top">
+              <span class="spot-time">${s.timeText}</span>
+              ${warnTag}
+            </div>
+            <div class="spot-title">${s.name}</div>
+            <div class="spot-sub">${s.area}${s.hours && s.kind !== "main" ? ` ｜ ${s.hours.split("（")[0]}` : ""}</div>
+          </div>
+          ${s.kind !== "main" ? `<button class="star-btn ${isFav ? "active" : ""}" title="行く予定リストに追加">${isFav ? "★" : "☆"}</button>` : ""}
+        `;
+
+        el.addEventListener("click", (e) => {
+          if (e.target.closest(".star-btn")) return;
+          revealSpot(s);
+          selectSpot(s.id, false);
+          if (isMobile()) {
+            setMobileView("map");
+            document.querySelector(".mobile-tabs").scrollIntoView();
+          }
+          measure();
+          focusSpot(s.id);
+        });
+        el.tabIndex = 0;
+        el.setAttribute("role", "button");
+        el.addEventListener("keydown", (e) => {
+          if (e.target !== el || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          el.click();
+        });
+
+        const star = el.querySelector(".star-btn");
+        if (star) {
+          star.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleFav(s.id);
+          });
+        }
+        return el;
+      }
+
+      function renderFavCounts() {
+        document.getElementById("fav-count").textContent = String(state.favs.length);
+        document.getElementById("tab-fav-count").textContent = String(state.favs.length);
+      }
+
+      function updateDateBanner() {
+        const banner = document.getElementById("date-banner");
+        const text = document.getElementById("date-banner-text");
+        if (state.date === "24") {
+          banner.className = "date-context-banner warn";
+          text.textContent = "12/24(木)表示中：ZAPADY-DOO代官山に木曜定休の記載あり。東京都写真美術館は20:00まで開館、クリスマスマルシェは平日17:00開始。";
+        } else {
+          banner.className = "date-context-banner";
+          text.textContent = "12/25(金)表示中：クリスマスマルシェ最終日（17:00〜20:00）。東京都写真美術館は20:00まで開館。THE CONRAN SHOP・HILLSIDE PANTRYも営業日。";
+        }
+      }
+
+      // ----- Added UI -----
+      const STEP_LABELS = { m1: "集合", m2: "ランチ", m3: "T-SITE", m4: "イルミ", m5: "夜カフェ", m6: "帰路" };
+      const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
+
+      function dirUrl(s) {
+        return `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(s.query || s.name)}`;
+      }
+
+      function nowInTokyo() {
+        const d = new Date(Date.now() + 9 * 3600 * 1000);
+        return { day: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16) };
+      }
+      function currentStepId() {
+        const n = nowInTokyo();
+        if (n.day !== `2026-12-${state.date}`) return null;
+        const passed = getMainSpots().filter((s) => s.timeText.slice(0, 5) <= n.hm);
+        return passed.length ? passed[passed.length - 1].id : null;
+      }
+
+      function renderSteps() {
+        const box = document.getElementById("steps");
+        const now = currentStepId();
+        if (!box.children.length) {
+          getMainSpots().forEach((s) => {
+            const b = document.createElement("button");
+            b.className = "step";
+            b.dataset.id = s.id;
+            b.style.setProperty("--c", SLOT_COLOR[s.timeSlot]);
+            b.innerHTML = `<i>${s.step}</i><b>${s.timeText.slice(0, 5)}</b><span>${STEP_LABELS[s.id]}</span>`;
+            b.addEventListener("click", () => { revealSpot(s); selectSpot(s.id, false); focusSpot(s.id); });
+            box.appendChild(b);
+          });
+        }
+        box.querySelectorAll(".step").forEach((b) => {
+          b.classList.toggle("on", b.dataset.id === state.selectedId);
+          b.classList.toggle("now", b.dataset.id === now);
+          b.setAttribute("aria-pressed", String(b.dataset.id === state.selectedId));
+        });
+      }
+
+      // Make sure a chosen spot is not hidden by the current filters
+      function revealSpot(s) {
+        if (state.timeFilter !== "all" && s.timeSlot !== state.timeFilter) setTimeFilter("all");
+        if (!state.cats[s.kind]) {
+          state.cats[s.kind] = true;
+          document.querySelector(`.cat-chip[data-cat="${s.kind}"]`).classList.add("active");
+          renderMapPins();
+        }
+      }
+
+      function setTimeFilter(time) {
+        state.timeFilter = time;
+        document.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.time === time));
+        updateRouteHighlights();
+        renderMapPins();
+        renderList();
+        resetView(true);
+      }
+
+      function setMobileView(v) {
+        document.getElementById("workspace").dataset.mobileView = v;
+        document.querySelectorAll(".mobile-tab").forEach((t) => t.classList.toggle("active", t.dataset.mobile === v));
+      }
+
+      function renderPeek(s, mapsUrl, extraDateNote) {
+        const peek = document.getElementById("peek");
+        const isFav = state.favs.includes(s.id);
+        peek.innerHTML = `
+          <div class="peek-meta">${s.timeText} ・ ${CAT_META[s.kind].label}${s.reserved ? " ・ 予約済" : ""}</div>
+          <div class="peek-name">${s.kind === "main" ? `[${s.step}] ` : ""}${s.name}</div>
+          <div class="peek-area">${s.area}</div>
+          ${s.note ? `<div class="detail-note">${s.note}</div>` : ""}
+          ${extraDateNote}
+          <div class="peek-actions">
+            <button class="btn-ghost nav" data-act="prev" aria-label="前の行程">←</button>
+            <a class="btn-primary" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">地図アプリ ↗</a>
+            <button class="btn-ghost" data-act="more">詳細</button>
+            ${s.kind !== "main" ? `<button class="btn-ghost ${isFav ? "starred" : ""}" data-act="fav" aria-pressed="${isFav}">${isFav ? "★ 追加済" : "☆ 追加"}</button>` : ""}
+            <button class="btn-ghost nav" data-act="next" aria-label="次の行程">→</button>
+          </div>`;
+      }
+
+      document.getElementById("peek").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-act]");
+        if (!b) return;
+        const act = b.dataset.act;
+        if (act === "fav") toggleFav(state.selectedId);
+        else if (act === "more") {
+          setMobileView("list");
+          document.getElementById("detail-card").scrollIntoView({ block: "center" });
+        } else stepBy(act === "next" ? 1 : -1);
+      });
+
+      // From a candidate, move to the neighbouring step of the same time slot
+      function stepBy(dir) {
+        const mains = getMainSpots();
+        let idx = mains.findIndex((m) => m.id === state.selectedId);
+        if (idx < 0) {
+          const slot = getSpotById(state.selectedId).timeSlot;
+          const first = mains.findIndex((m) => m.timeSlot === slot);
+          idx = dir > 0 ? first - 1 : first + 1;
+        }
+        const s = mains[(idx + dir + mains.length) % mains.length];
+        revealSpot(s);
+        selectSpot(s.id, !isMobile());
+        focusSpot(s.id);
+      }
+
+      let toastTimer = 0;
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+      }
+
+      function shareFavs() {
+        const url = `${location.origin}${location.pathname}#fav=${state.favs.join(",")}`;
+        if (navigator.share && isMobile()) {
+          navigator.share({ title: document.title, url }).catch(() => {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(() => toast("リンクをコピーしました"), () => window.prompt("このリンクをコピー", url));
+        } else {
+          window.prompt("このリンクをコピー", url);
+        }
+      }
+
+      function importSharedFavs() {
+        const m = location.hash.match(/^#fav=([\w,]+)$/);
+        if (!m) return;
+        m[1].split(",").forEach((id) => {
+          if (SPOTS.some((s) => s.id === id && s.kind !== "main") && !state.favs.includes(id)) state.favs.push(id);
+        });
+        saveFavs();
+        history.replaceState(null, "", location.pathname + location.search);
+        setPanelTab("favs");
+        renderFavCounts();
+        renderMapPins();
+        toast("共有された候補を追加しました");
+      }
+
+      function selectSpot(id, scrollList) {
+        state.selectedId = id;
+        const s = getSpotById(id);
+        renderDetail();
+        renderMapPins();
+        const db = document.getElementById("detail-body");
+        db.classList.remove("fade"); void db.offsetWidth; db.classList.add("fade");
+
+        if (scrollList && !isMobile()) {
+          if (s.kind === "main" && state.panelTab !== "timeline") {
+            setPanelTab("timeline");
+          } else if (s.kind !== "main" && state.panelTab === "timeline") {
+            setPanelTab("candidates");
+          } else {
+            renderList();
+          }
+          setTimeout(() => {
+            const target = document.querySelector(`[data-list-id="${id}"]`);
+            if (!target) return;
+            const box = document.getElementById("list-container");
+            const top = target.offsetTop - box.offsetTop;
+            if (top < box.scrollTop || top + target.offsetHeight > box.scrollTop + box.clientHeight) {
+              box.scrollTo({ top: top - 12, behavior: "smooth" });
+            }
+          }, 40);
+        } else {
+          renderList();
+        }
+      }
+
+      function setPanelTab(tab) {
+        state.panelTab = tab;
+        document.querySelectorAll(".panel-tab").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tab);
+        });
+        renderList();
+      }
+
+      // Event Bindings
+      document.querySelectorAll(".date-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.date = btn.dataset.date;
+          document.querySelectorAll(".date-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          updateDateBanner();
+          renderDetail();
+          renderList();
+        });
+      });
+
+      document.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => setTimeFilter(btn.dataset.time));
+      });
+
+      document.querySelectorAll(".cat-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.cat;
+          state.cats[cat] = !state.cats[cat];
+          btn.classList.toggle("active", state.cats[cat]);
+          renderMapPins();
+          renderList();
+        });
+      });
+
+      document.getElementById("toggle-all-labels").addEventListener("change", (e) => {
+        state.showAllLabels = e.target.checked;
+        renderMapLabelsOnly();
+      });
+
+      document.querySelectorAll(".panel-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setPanelTab(btn.dataset.tab));
+      });
+
+      document.getElementById("open-favs-btn").addEventListener("click", () => {
+        setPanelTab("favs");
+        setMobileView("list");
+        document.querySelector("[data-tab=favs]").closest(".card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.querySelectorAll(".mobile-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          setMobileView(tab.dataset.mobile);
+          measure();
+        });
+      });
+
+      // Tour Next / Prev across main steps 1-6
+      document.getElementById("tour-prev").addEventListener("click", () => stepBy(-1));
+      document.getElementById("tour-next").addEventListener("click", () => stepBy(1));
+
+      // Accordion
+      document.getElementById("accordion-toggle").addEventListener("click", (e) => {
+        const body = document.getElementById("accordion-body");
+        const open = body.classList.toggle("open");
+        e.currentTarget.setAttribute("aria-expanded", String(open));
+        document.getElementById("accordion-arrow").textContent = open ? "▲" : "▼";
+      });
+
+      // Zoom & Pan (drag, pinch, ctrl+wheel, double click)
+      const viewport = document.getElementById("map-viewport");
+      const hint = document.getElementById("map-hint");
+
+      function zoomedCamera(factor, cx, cy, from) {
+        const scale = Math.max(fitScale * 0.85, Math.min(3, from.scale * factor));
+        const ratio = scale / from.scale;
+        return { scale, x: cx - (cx - from.x) * ratio, y: cy - (cy - from.y) * ratio };
+      }
+      function local(e) {
+        const r = viewport.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      document.getElementById("zoom-in").addEventListener("click", () => moveCamera(zoomedCamera(1.35, view.w / 2, view.h / 2, state.cam)));
+      document.getElementById("zoom-out").addEventListener("click", () => moveCamera(zoomedCamera(1 / 1.35, view.w / 2, view.h / 2, state.cam)));
+      document.getElementById("zoom-reset").addEventListener("click", () => resetView(true));
+
+      const pointers = new Map();
+      let gesture = null, moved = false;
+
+      function beginGesture() {
+        const pts = [...pointers.values()];
+        if (!pts.length) { gesture = null; return; }
+        const a = pts[0], b = pts[1] || pts[0];
+        gesture = { cam: { ...state.cam }, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+      }
+      viewport.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        cancelAnimationFrame(camAnim);
+        if (!pointers.size) moved = false;
+        pointers.set(e.pointerId, local(e));
+        beginGesture();
+        hint.classList.add("hide");
+      });
+      viewport.addEventListener("pointermove", (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, local(e));
+        const pts = [...pointers.values()];
+        const a = pts[0], b = pts[1] || pts[0];
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (!moved && pts.length === 1 && Math.hypot(mx - gesture.mx, my - gesture.my) < 6) return;
+        if (!moved) { moved = true; viewport.classList.add("grabbing"); }
+        viewport.setPointerCapture(e.pointerId);
+        const factor = pts.length > 1 && gesture.d ? dist / gesture.d : 1;
+        const c = zoomedCamera(factor, gesture.mx, gesture.my, gesture.cam);
+        state.cam = { scale: c.scale, x: c.x + mx - gesture.mx, y: c.y + my - gesture.my };
+        applyCamera();
+      });
+      function endPointer(e) {
+        pointers.delete(e.pointerId);
+        beginGesture();
+        if (!pointers.size) viewport.classList.remove("grabbing");
+      }
+      viewport.addEventListener("pointerup", endPointer);
+      viewport.addEventListener("pointercancel", endPointer);
+      viewport.addEventListener("pointerleave", (e) => { if (!moved) endPointer(e); });
+      viewport.addEventListener("click", (e) => {
+        if (moved) { e.stopPropagation(); moved = false; }
+      }, true);
+      viewport.addEventListener("wheel", (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        const p = local(e);
+        state.cam = zoomedCamera(Math.exp(-e.deltaY * 0.008), p.x, p.y, state.cam);
+        applyCamera();
+      }, { passive: false });
+      viewport.addEventListener("dblclick", (e) => {
+        const p = local(e);
+        moveCamera(zoomedCamera(1.5, p.x, p.y, state.cam));
+      });
+
+      // Keep the SVG coordinate system equal to on-screen pixels
+      function measure() {
+        const w = viewport.clientWidth, h = viewport.clientHeight;
+        if (!w || !h || (w === view.w && h === view.h)) return;
+        view = { w, h };
+        document.getElementById("route-svg").setAttribute("viewBox", `0 0 ${w} ${h}`);
+        resetView(false);
+      }
+      new ResizeObserver(measure).observe(viewport);
+      new ResizeObserver(() => {
+        document.documentElement.style.setProperty("--header-h", document.querySelector(".header").offsetHeight + "px");
+      }).observe(document.querySelector(".header"));
+
+      // On the day itself, open on that date and the current step
+      const today = nowInTokyo().day;
+      if (today === "2026-12-25") {
+        state.date = "25";
+        document.querySelectorAll(".date-btn").forEach((b) => b.classList.toggle("active", b.dataset.date === "25"));
+      }
+      state.selectedId = currentStepId() || state.selectedId;
+      hint.textContent = window.matchMedia("(pointer: coarse)").matches ? "2本指で拡大・横ドラッグで移動" : "ドラッグで移動・Ctrl＋ホイールで拡大";
+
+      // Initial render
+      renderFavCounts();
+      updateDateBanner();
+      updateRouteHighlights();
+      renderMapPins();
+      renderDetail();
+      renderList();
+      measure();
+      importSharedFavs();
+      window.addEventListener("hashchange", importSharedFavs);
+    })();
+  </script>
+</body>
+</html>
