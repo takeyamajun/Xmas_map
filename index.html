@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1B3B36" />
   <meta name="robots" content="noindex, nofollow" />
   <meta property="og:title" content="代官山〜恵比寿 クリスマスマップ" />
-  <meta property="og:description" content="2026年12月24日（木）・25日（金）想定 ｜ 12:00集合・一筆書きルート" />
+  <meta property="og:description" content="2026年12月25日（金） ｜ 11:00渋谷集合・23:30頃解散" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231B3B36'/%3E%3Cpath d='M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23F4E9D2'/%3E%3C/svg%3E" />
   <title>代官山〜恵比寿 クリスマスマップ</title>
@@ -915,16 +915,16 @@
     :focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
     .header { background: rgba(255,255,255,.93); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 
-    .steps { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:10px 8px 8px; border-bottom:1px solid var(--border); }
+    .steps { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); padding:10px 4px 8px; border-bottom:1px solid var(--border); }
     .step { position:relative; border:0; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; padding:0 2px; color:var(--text-muted); font-family:inherit; }
     .step::before { content:""; position:absolute; top:13px; left:-50%; width:100%; height:2px; background:var(--border); }
     .step:first-child::before { display:none; }
     .step i { position:relative; z-index:1; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:.76rem; font-weight:800; background:var(--surface); border:2px solid var(--c); color:var(--c); transition:all .2s; }
     .step.on i { background:var(--c); color:#fff; box-shadow:0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
-    .step b { font-size:.7rem; font-variant-numeric:tabular-nums; color:var(--text); }
+    .step b { white-space:nowrap; font-size:.7rem; font-variant-numeric:tabular-nums; color:var(--text); }
     .step span { font-size:.66rem; font-weight:600; white-space:nowrap; }
     .step.on span { color:var(--c); font-weight:800; }
-    .step.now b::after { content:"いま"; margin-left:3px; font-size:.58rem; padding:0 4px; border-radius:9px; background:var(--burgundy); color:#fff; }
+    .step.now::after { content:"いま"; position:absolute; top:-8px; left:50%; margin-left:6px; z-index:2; font-size:.58rem; padding:0 4px; border-radius:9px; background:var(--burgundy); color:#fff; }
 
     .map-viewport { aspect-ratio:auto; height:clamp(380px, calc(100vh - 390px), 700px); touch-action:pan-y; }
     .map-viewport.zoomed { touch-action:none; }
@@ -969,7 +969,9 @@
       .map-card > .peek { order:3; }
       .map-card > .date-context-banner { order:4; margin-block:8px; }
       .legend { display:none; }
-      .step span { font-size:.6rem; }
+      .step span { font-size:.56rem; }
+      .step b { font-size:.6rem; }
+      .step i { width:26px; height:26px; }
       .peek { display:block; padding:11px 12px 12px; border-top:1px solid var(--border); }
       .peek-meta { font-size:.72rem; font-weight:700; color:var(--text-muted); }
       .peek-name { font-family:var(--font-serif); font-weight:700; font-size:1rem; margin:1px 0 2px; }
@@ -997,14 +999,10 @@
             </span>
             <h1>代官山〜恵比寿 クリスマスマップ</h1>
           </div>
-          <p class="subtitle">2026年12月24日（木）・25日（金）想定 ｜ 12:00集合・一筆書きルート</p>
+          <p class="subtitle">2026年12月25日（金） ｜ 11:00渋谷集合・23:30頃解散</p>
         </div>
 
         <div class="header-controls">
-          <div class="date-toggle" role="group" aria-label="日程切替">
-            <button class="date-btn active" id="btn-date-24" data-date="24">12/24(木)</button>
-            <button class="date-btn" id="btn-date-25" data-date="25">12/25(金)</button>
-          </div>
           <button class="fav-header-btn" id="open-favs-btn" title="★を付けた立ち寄り候補を一覧表示">
             <span>★ 選んだ候補</span>
             <span class="fav-count" id="fav-count">0</span>
@@ -1024,9 +1022,9 @@
         <div class="map-toolbar">
           <div class="time-filters" role="group" aria-label="時間帯フィルター">
             <button class="chip active" data-time="all">すべて</button>
-            <button class="chip" data-time="morning"><span class="dot" style="background:var(--gold)"></span>12:00–14:00 買い物・昼前</button>
+            <button class="chip" data-time="morning"><span class="dot" style="background:var(--gold)"></span>11:00–14:00 買い物・昼前</button>
             <button class="chip" data-time="afternoon"><span class="dot" style="background:var(--teal)"></span>14:00–16:50 ランチ・T-SITE</button>
-            <button class="chip" data-time="evening"><span class="dot" style="background:var(--burgundy)"></span>16:50–21:30 イルミ・夜カフェ</button>
+            <button class="chip" data-time="evening"><span class="dot" style="background:var(--burgundy)"></span>16:50–23:30 イルミ・夜カフェ</button>
           </div>
           <div class="map-right-tools">
             <label class="switch-label">
@@ -1046,11 +1044,10 @@
           <button class="cat-chip active" data-cat="shop"><span class="dot" style="background:var(--gold)"></span>買い物・雑貨</button>
           <button class="cat-chip active" data-cat="bakery"><span class="dot" style="background:var(--terracotta)"></span>パン屋</button>
           <button class="cat-chip active" data-cat="art"><span class="dot" style="background:var(--slate)"></span>アート・屋内</button>
-          <button class="cat-chip active" data-cat="warn"><span class="dot" style="background:var(--warn)"></span>要確認（定休日注意）</button>
         </div>
 
-        <div class="date-context-banner warn" id="date-banner">
-          <span id="date-banner-text">12/24(木)表示中：ZAPADY-DOO代官山に木曜定休の記載あり。東京都写真美術館は20:00まで開館、クリスマスマルシェは17:00開始。</span>
+        <div class="date-context-banner" id="date-banner">
+          <span id="date-banner-text">12/25(金)：クリスマスマルシェ最終日（17:00〜20:00）。東京都写真美術館は20:00まで開館。THE CONRAN SHOP・HILLSIDE PANTRYも営業日。</span>
         </div>
 
         <div class="steps" id="steps" role="group" aria-label="メイン行程"></div>
@@ -1134,11 +1131,9 @@
               <text x="606" y="42" font-size="9.5" fill="#5D6B64" font-weight="700">JR山手線・埼京線</text>
               <text x="772" y="698" font-size="9.5" fill="#5D6B64" font-weight="600">目黒方面 ↓</text>
 
-              <!-- North Guide: Shibuya -->
-              <g transform="translate(500, 30)">
-                <rect x="-86" y="-14" width="172" height="24" rx="12" fill="#FFFFFF" stroke="#D5CCBC" filter="url(#badge-shadow)" />
-                <text x="0" y="2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B3B36">↑ 渋谷駅（徒歩約15分）</text>
-              </g>
+              <!-- Daikanyama station landmark -->
+              <circle cx="310" cy="275" r="6" fill="#FFFFFF" stroke="#1B3B36" stroke-width="2.5" />
+              <text x="318" y="294" font-size="10" font-weight="700" fill="#1B3B36">代官山駅</text>
 
               <!-- Compass Rose -->
               <g transform="translate(56, 650)">
@@ -1152,10 +1147,10 @@
               <g id="route-paths" fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <!-- Route 1: 12:00-14:00 Champagne Gold -->
                 <path id="route-morning-base"
-                  d="M 310 275 C 304 242, 286 218, 290 200 C 300 176, 336 178, 358 214 C 382 248, 404 268, 392 306 C 365 344, 284 352, 236 336 C 204 326, 186 276, 168 212"
+                  d="M 540 85 L 310 275 C 300 310, 270 340, 236 336 C 205 345, 185 330, 194 306 C 205 270, 225 200, 240 172 C 262 165, 280 182, 290 200 C 300 176, 336 178, 358 214 C 375 230, 394 238, 394 256 C 412 272, 408 296, 392 306 C 365 310, 335 295, 310 275 C 275 270, 225 275, 200 265 C 188 250, 176 232, 168 212"
                   stroke="#B88B32" stroke-width="4.5" stroke-opacity="0.34" />
                 <path id="route-morning-anim"
-                  d="M 310 275 C 304 242, 286 218, 290 200 C 300 176, 336 178, 358 214 C 382 248, 404 268, 392 306 C 365 344, 284 352, 236 336 C 204 326, 186 276, 168 212"
+                  d="M 540 85 L 310 275 C 300 310, 270 340, 236 336 C 205 345, 185 330, 194 306 C 205 270, 225 200, 240 172 C 262 165, 280 182, 290 200 C 300 176, 336 178, 358 214 C 375 230, 394 238, 394 256 C 412 272, 408 296, 392 306 C 365 310, 335 295, 310 275 C 275 270, 225 275, 200 265 C 188 250, 176 232, 168 212"
                   stroke="#B88B32" stroke-width="3.2" class="route-anim" />
 
                 <!-- Route 2: 15:30-16:50 Sage Teal -->
@@ -1168,18 +1163,26 @@
 
                 <!-- Route 3: 19:00-21:30 Burgundy -->
                 <path id="route-evening-base"
-                  d="M 830 535 L 690 365 C 698 344, 704 334, 698 322 C 674 344, 632 392, 595 422 C 620 400, 646 376, 665 355"
+                  d="M 830 535 L 690 365 C 698 344, 704 334, 698 322 C 674 344, 632 392, 595 422 C 620 400, 646 376, 665 355 L 606 66"
                   stroke="#8C2D42" stroke-width="4.5" stroke-opacity="0.34" />
                 <path id="route-evening-anim"
-                  d="M 830 535 L 690 365 C 698 344, 704 334, 698 322 C 674 344, 632 392, 595 422 C 620 400, 646 376, 665 355"
+                  d="M 830 535 L 690 365 C 698 344, 704 334, 698 322 C 674 344, 632 392, 595 422 C 620 400, 646 376, 665 355 L 606 66"
                   stroke="#8C2D42" stroke-width="3.2" class="route-anim" />
               </g>
 
               <!-- Walking Time Mini Badges -->
               <g font-size="9.5" font-weight="700" text-anchor="middle">
-                <g transform="translate(245, 250)">
+                <g transform="translate(250, 252)">
                   <rect x="-28" y="-10" width="56" height="19" rx="9.5" fill="#FBF4E6" stroke="#D9BE87" filter="url(#badge-shadow)" />
-                  <text y="3" fill="#7A5B18">徒歩約6分</text>
+                  <text y="3" fill="#7A5B18">徒歩約8分</text>
+                </g>
+                <g transform="translate(428, 176)">
+                  <rect x="-32" y="-10" width="64" height="19" rx="9.5" fill="#FBF4E6" stroke="#D9BE87" filter="url(#badge-shadow)" />
+                  <text y="3" fill="#7A5B18">徒歩約15分</text>
+                </g>
+                <g transform="translate(642, 220)">
+                  <rect x="-28" y="-10" width="56" height="19" rx="9.5" fill="#F9EDF0" stroke="#D9B2BC" filter="url(#badge-shadow)" />
+                  <text y="3" fill="#7B2438">JRで1駅</text>
                 </g>
                 <g transform="translate(520, 382)">
                   <rect x="-42" y="-10" width="84" height="19" rx="9.5" fill="#EAF3F1" stroke="#A6CBC3" filter="url(#badge-shadow)" />
@@ -1206,11 +1209,10 @@
 
         <div class="map-footer">
           <div class="legend">
-            <span class="legend-item"><span class="dot" style="background:var(--forest)"></span>メイン行程(1〜6)</span>
+            <span class="legend-item"><span class="dot" style="background:var(--forest)"></span>メイン行程(1〜8)</span>
             <span class="legend-item"><span class="dot" style="background:var(--gold)"></span>買い物・雑貨</span>
             <span class="legend-item"><span class="dot" style="background:var(--terracotta)"></span>パン屋</span>
             <span class="legend-item"><span class="dot" style="background:var(--slate)"></span>アート・屋内</span>
-            <span class="legend-item"><span class="dot" style="background:var(--warn)"></span>要確認</span>
           </div>
           <span>概略ルートマップです。正確な徒歩ナビは各スポットの「Googleマップで開く」リンクをご活用ください。</span>
         </div>
@@ -1252,7 +1254,6 @@
               <li><strong>Laekker（レカー／代官山）</strong>：建物建て替えのため2026年6月下旬で現店舗営業終了。</li>
               <li><strong>フレンチレストラン「シェ・リュイ」（代官山）</strong>：店舗建て替え工事のため2026年8月17日から一時休業中（2027年9月再開予定）。※パン・洋菓子の「代官山シェ・リュイ」（代官山本店・代官山アドレス店）は別店舗で営業継続表記。</li>
               <li><strong>Analog cafe/lounge Tokyo（恵比寿）</strong>：予約サイト・公式情報に「全席喫煙可／喫煙席あり（20歳未満は禁煙席のみ）」の記載あり。煙が苦手な場合は禁煙席・分煙状況を事前確認推奨。</li>
-              <li><strong>ZAPADY-DOO 代官山</strong>：公式店舗ページに「木曜定休」の記載あり（過去記事に無休表記あり）。12/24(木)訪問時は事前確認推奨。</li>
               <li><strong>ガーデンプレイス補足</strong>：センタープラザの営業時間は10:00〜20:00。年末年始の特別営業や臨時休業が入る可能性があるため、当日は公式SNS等もあわせてご確認ください。</li>
             </ul>
           </div>
@@ -1269,25 +1270,23 @@
       const SPOTS = [
         // MAIN ITINERARY (1-6)
         {
-          id: "m1",
-          kind: "main",
-          step: 1,
-          timeSlot: "morning",
-          timeText: "12:00",
-          name: "集合：代官山駅",
-          area: "東急東横線 代官山駅",
-          hours: "12:00 集合",
-          reserved: false,
-          x: 310,
-          y: 275,
-          labelOffset: { x: 0, y: -26 },
-          desc: "代官山駅集合ならそのままフォレストゲート〜駅東〜旧山手通り（ヒルサイドテラス）を散歩しながら買い物。渋谷駅集合の場合は徒歩約15分で代官山方面へ。",
-          query: "代官山駅"
+          id: "m1", kind: "main", step: 1, timeSlot: "morning", timeText: "11:00",
+          name: "集合：渋谷駅", area: "渋谷駅（代官山まで徒歩約15分）", hours: "11:00 集合", reserved: false,
+          x: 540, y: 85, labelOffset: { x: 0, y: -26 },
+          desc: "渋谷駅で11時に集合し、徒歩約15分で代官山方面へ。11:20頃からヒルサイドテラス（旧山手通り）→フォレストゲートの順に買い物を楽しみ、13:25頃にドレで締めくくるとスムーズです。",
+          query: "渋谷駅"
+        },
+        {
+          id: "c4", kind: "main", step: 2, timeSlot: "morning", timeText: "13:25–13:45",
+          name: "クロワッサン：Doré by Charles-Henry", area: "恵比寿西1-35-14（代官山駅 徒歩約1分）", hours: "9:00〜19:00（無休・不定休あり）", reserved: false,
+          x: 394, y: 256, labelOffset: { x: 0, y: -27 },
+          desc: "2026年7月オープン。「シャルルアンリ」が手掛けるクロワッサン専門店。ランチ直前なので持ち帰りがおすすめ。13:45頃に出て、徒歩約8分でIVY PLACEへ。",
+          query: "Dore by Charles-Henry 代官山"
         },
         {
           id: "m2",
           kind: "main",
-          step: 2,
+          step: 3,
           timeSlot: "afternoon",
           timeText: "14:00–15:30",
           name: "ランチ：IVY PLACE",
@@ -1303,7 +1302,7 @@
         {
           id: "m3",
           kind: "main",
-          step: 3,
+          step: 4,
           timeSlot: "afternoon",
           timeText: "15:30–16:30",
           name: "代官山 T-SITE（蔦屋書店）",
@@ -1319,7 +1318,7 @@
         {
           id: "m4",
           kind: "main",
-          step: 4,
+          step: 5,
           timeSlot: "evening",
           timeText: "16:50–19:00",
           name: "恵比寿ガーデンプレイス イルミ",
@@ -1335,7 +1334,7 @@
         {
           id: "m5",
           kind: "main",
-          step: 5,
+          step: 6,
           timeSlot: "evening",
           timeText: "19:30–21:30",
           name: "夜カフェ：Analog cafe/lounge Tokyo",
@@ -1350,20 +1349,18 @@
           query: "Analog cafe lounge Tokyo 恵比寿"
         },
         {
-          id: "m6",
-          kind: "main",
-          step: 6,
-          timeSlot: "evening",
-          timeText: "21:30",
-          name: "帰路へ：恵比寿駅",
-          area: "JR・東京メトロ 恵比寿駅（西口から徒歩約3分）",
-          hours: "終電まで",
-          reserved: false,
-          x: 665,
-          y: 355,
-          labelOffset: { x: 0, y: -26 },
-          desc: "夜カフェから駅西口まですぐ。寒い夜道も長く歩かずスマートに帰宅。",
+          id: "m6", kind: "main", step: 7, timeSlot: "evening", timeText: "21:30",
+          name: "恵比寿駅から渋谷へ", area: "JR恵比寿駅（西口から徒歩約3分）→ 渋谷駅（JRで1駅）", hours: "解散まで約2時間", reserved: false,
+          x: 665, y: 355, labelOffset: { x: 0, y: -26 },
+          desc: "夜カフェから駅西口まですぐ。JRで1駅の渋谷へ移動し、解散の23:30頃まで過ごす。",
           query: "恵比寿駅"
+        },
+        {
+          id: "m8", kind: "main", step: 8, timeSlot: "evening", timeText: "23:30頃",
+          name: "解散：渋谷駅", area: "渋谷駅", hours: "23:30頃（終電の時刻は路線ごとに要確認）", reserved: false,
+          x: 606, y: 66, labelOffset: { x: 52, y: 0 },
+          desc: "渋谷駅で解散。帰りの路線の終電時刻を事前に確認しておくと安心です。",
+          query: "渋谷駅"
         },
 
         // CANDIDATES: 12:00-14:00 (morning)
@@ -1371,7 +1368,7 @@
           id: "c1",
           kind: "shop",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "ジョー マローン ロンドン 代官山",
           area: "代官山町20-23 フォレストゲート代官山 1F",
           hours: "11:00〜20:00（施設に準ずる）",
@@ -1385,7 +1382,7 @@
           id: "c2",
           kind: "shop",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "SOLSO HOME DAIKANYAMA",
           area: "代官山町20-23 フォレストゲート代官山",
           hours: "平日11:00〜19:00・休日10:00〜19:00",
@@ -1399,7 +1396,7 @@
           id: "c3",
           kind: "bakery",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "Et Nunc Daikanyama",
           area: "フォレストゲート代官山 MAIN棟1F",
           hours: "9:30〜18:30（2026年は12/30まで営業予定）",
@@ -1410,24 +1407,10 @@
           query: "Et Nunc Daikanyama"
         },
         {
-          id: "c4",
-          kind: "bakery",
-          timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
-          name: "Doré by Charles-Henry",
-          area: "恵比寿西1-35-14（代官山駅すぐ）",
-          hours: "9:00〜19:00（無休または不定休・公式Instagram確認推奨）",
-          x: 394,
-          y: 256,
-          labelOffset: { x: 30, y: -16 },
-          desc: "2026年7月オープン。「シャルルアンリ」が手掛けるクロワッサン専門店。",
-          query: "Dore by Charles-Henry 代官山"
-        },
-        {
           id: "c5",
           kind: "shop",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "LE LABO 代官山",
           area: "恵比寿西1-35-2",
           hours: "11:00〜20:00（キャッシュレス決済のみ）",
@@ -1441,7 +1424,7 @@
           id: "c6",
           kind: "shop",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "代官山 クリスマスカンパニー",
           area: "猿楽町29-10（ヒルサイドテラス）",
           hours: "11:00〜19:00（2026年12/26まで無休）",
@@ -1455,21 +1438,21 @@
           id: "c7",
           kind: "shop",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "THE CONRAN SHOP 代官山店",
           area: "猿楽町18-8（ヒルサイドテラスF棟）",
           hours: "月〜金・日 11:00〜18:00／土 11:00〜19:00（水曜定休）",
           x: 236,
           y: 336,
           labelOffset: { x: 24, y: 20 },
-          desc: "洗練されたインテリア・食器・暮らしの雑貨。木・金は営業日。",
+          desc: "洗練されたインテリア・食器・暮らしの雑貨。金曜は営業日。",
           query: "THE CONRAN SHOP 代官山店"
         },
         {
           id: "c8",
           kind: "shop",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "minä perhonen 代官山店",
           area: "猿楽町18-12",
           hours: "11:00〜19:00（無休／近隣のmateriaaliは水曜定休）",
@@ -1483,21 +1466,21 @@
           id: "c9",
           kind: "bakery",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "HILLSIDE PANTRY DAIKANYAMA",
           area: "猿楽町18-12（ヒルサイドテラスG棟 B1）",
           hours: "10:00〜19:00（水曜定休）",
           x: 196,
           y: 356,
           labelOffset: { x: -20, y: 21 },
-          desc: "天然酵母・AOPバターのクロワッサンと輸入食材・お菓子。木・金は営業日。",
+          desc: "天然酵母・AOPバターのクロワッサンと輸入食材・お菓子。金曜は営業日。",
           query: "HILLSIDE PANTRY DAIKANYAMA"
         },
         {
           id: "c10",
-          kind: "warn",
+          kind: "shop",
           timeSlot: "morning",
-          timeText: "12:00–14:00 動線",
+          timeText: "11:00–14:00 動線",
           name: "ZAPADY-DOO 代官山",
           area: "恵比寿西1-33-15",
           hours: "11:00〜20:00",
@@ -1505,7 +1488,6 @@
           y: 290,
           labelOffset: { x: 24, y: -16 },
           desc: "ダルトン系列の人気雑貨店。",
-          note: "注意：公式店舗ページに「木曜定休」記載あり（過去記事に無休表記あり）。12/24(木)訪問時は事前確認推奨。",
           query: "ZAPADY-DOO 代官山"
         },
 
@@ -1603,11 +1585,11 @@
           timeText: "16:50–19:30 動線",
           name: "東京都写真美術館",
           area: "恵比寿ガーデンプレイス内",
-          hours: "通常10:00〜18:00、木曜・金曜は20:00まで開館（最終入館は閉館30分前）",
+          hours: "通常10:00〜18:00、金曜は20:00まで開館（最終入館は閉館30分前）",
           x: 902,
           y: 588,
           labelOffset: { x: 0, y: 20 },
-          desc: "24日(木)・25日(金)なら夕方以降も鑑賞可能。ミュージアムショップだけの利用も可。",
+          desc: "25日(金)は夕方以降も鑑賞可能。ミュージアムショップだけの利用も可。",
           query: "東京都写真美術館"
         },
         {
@@ -1656,7 +1638,7 @@
 
       // State
       const state = {
-        date: "24",
+        date: "25",
         timeFilter: "all",
         cats: { main: true, shop: true, bakery: true, art: true, warn: true },
         showAllLabels: false,
@@ -1671,7 +1653,7 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           const arr = raw ? JSON.parse(raw) : [];
-          return Array.isArray(arr) ? arr : [];
+          return Array.isArray(arr) ? arr.filter((id) => id !== "c4") : [];
         } catch (e) {
           return [];
         }
@@ -1777,7 +1759,7 @@
       function fitCamera() {
         const narrow = view.w < 640;
         if (state.timeFilter === "all") {
-          return narrow ? boxCamera(90, 110, 940, 660, 2) : boxCamera(0, 0, 1000, 720, 2);
+          return narrow ? boxCamera(90, 50, 940, 660, 2) : boxCamera(0, 0, 1000, 720, 2);
         }
         const pts = SPOTS.filter((s) => s.timeSlot === state.timeFilter && state.cats[s.kind]);
         if (!pts.length) return boxCamera(0, 0, 1000, 720, 2);
@@ -1959,6 +1941,7 @@
 
           const shortName = s.name
             .replace("クリスマスマルシェ & GOOD MUSIC TERRACE", "クリスマスマルシェ")
+            .replace("クロワッサン：Doré by Charles-Henry", "Doré")
             .replace("夜カフェ：Analog cafe/lounge Tokyo", "Analog cafe/lounge")
             .replace("恵比寿ガーデンプレイス イルミ", "恵比寿GPイルミ")
             .replace("代官山 クリスマスカンパニー", "クリスマスカンパニー")
@@ -2024,12 +2007,10 @@
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query || s.name)}`;
 
         let extraDateNote = "";
-        if (s.id === "c10" && state.date === "24") {
-          extraDateNote = `<div class="detail-note">12/24(木)選択中：公式店舗ページに木曜定休の記載があります。立ち寄り前に営業可否をご確認ください。</div>`;
-        } else if (s.id === "c17") {
-          extraDateNote = `<div class="detail-note" style="background:var(--slate-soft);border-color:#C5D3E2;color:#2E4966;">12/${state.date}(${state.date === "24" ? "木" : "金"})は<strong>20:00まで開館</strong>（最終入館19:30）。夕方以降もゆっくり鑑賞できます。</div>`;
+        if (s.id === "c17") {
+          extraDateNote = `<div class="detail-note" style="background:var(--slate-soft);border-color:#C5D3E2;color:#2E4966;">12/25(金)は<strong>20:00まで開館</strong>（最終入館19:30）。夕方以降もゆっくり鑑賞できます。</div>`;
         } else if (s.id === "c15") {
-          extraDateNote = `<div class="detail-note" style="background:var(--gold-soft);border-color:#E5D4AE;color:#6B4F14;">12/${state.date}(${state.date === "24" ? "木" : "金"})のマルシェは<strong>17:00〜20:00</strong>、GOOD MUSIC TERRACEは<strong>17:30〜20:00</strong>開催です。</div>`;
+          extraDateNote = `<div class="detail-note" style="background:var(--gold-soft);border-color:#E5D4AE;color:#6B4F14;">12/25(金)のマルシェは<strong>17:00〜20:00</strong>、GOOD MUSIC TERRACEは<strong>17:30〜20:00</strong>開催です。</div>`;
         }
 
         body.innerHTML = `
@@ -2094,7 +2075,7 @@
 
         if (state.panelTab === "candidates" || state.panelTab === "favs") {
           const groups = [
-            { slot: "morning", label: "12:00〜14:00 代官山駅〜IVY PLACE動線" },
+            { slot: "morning", label: "11:00〜14:00 渋谷駅〜IVY PLACE動線" },
             { slot: "afternoon", label: "15:30〜16:50 IVY PLACE〜恵比寿GP動線" },
             { slot: "evening", label: "16:50〜19:30 恵比寿GP〜夜カフェ直前" }
           ];
@@ -2127,9 +2108,7 @@
 
         const isFav = state.favs.includes(s.id);
         const dotColor = s.kind === "main" ? SLOT_COLOR[s.timeSlot] : CAT_META[s.kind].color;
-        const warnTag = (s.id === "c10" && state.date === "24")
-          ? `<span class="badge badge-warn">木曜定休注意</span>`
-          : (s.reserved ? `<span class="badge badge-reserved">予約済</span>` : "");
+        const warnTag = s.reserved ? `<span class="badge badge-reserved">予約済</span>` : "";
 
         el.innerHTML = `
           <span class="step-num" style="background:${dotColor}">${s.kind === "main" ? s.step : "•"}</span>
@@ -2178,20 +2157,9 @@
         document.getElementById("tab-fav-count").textContent = String(state.favs.length);
       }
 
-      function updateDateBanner() {
-        const banner = document.getElementById("date-banner");
-        const text = document.getElementById("date-banner-text");
-        if (state.date === "24") {
-          banner.className = "date-context-banner warn";
-          text.textContent = "12/24(木)表示中：ZAPADY-DOO代官山に木曜定休の記載あり。東京都写真美術館は20:00まで開館、クリスマスマルシェは平日17:00開始。";
-        } else {
-          banner.className = "date-context-banner";
-          text.textContent = "12/25(金)表示中：クリスマスマルシェ最終日（17:00〜20:00）。東京都写真美術館は20:00まで開館。THE CONRAN SHOP・HILLSIDE PANTRYも営業日。";
-        }
-      }
 
       // ----- Added UI -----
-      const STEP_LABELS = { m1: "集合", m2: "ランチ", m3: "T-SITE", m4: "イルミ", m5: "夜カフェ", m6: "帰路" };
+      const STEP_LABELS = { m1: "集合", c4: "ドレ", m2: "ランチ", m3: "T-SITE", m4: "イルミ", m5: "カフェ", m6: "移動", m8: "解散" };
       const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
 
       function dirUrl(s) {
@@ -2371,16 +2339,6 @@
       }
 
       // Event Bindings
-      document.querySelectorAll(".date-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.date = btn.dataset.date;
-          document.querySelectorAll(".date-btn").forEach((b) => b.classList.toggle("active", b === btn));
-          updateDateBanner();
-          renderDetail();
-          renderList();
-        });
-      });
-
       document.querySelectorAll(".chip").forEach((btn) => {
         btn.addEventListener("click", () => setTimeFilter(btn.dataset.time));
       });
@@ -2417,7 +2375,7 @@
         });
       });
 
-      // Tour Next / Prev across main steps 1-6
+      // Tour Next / Prev across main steps 1-8
       document.getElementById("tour-prev").addEventListener("click", () => stepBy(-1));
       document.getElementById("tour-next").addEventListener("click", () => stepBy(1));
 
@@ -2515,18 +2473,12 @@
         document.documentElement.style.setProperty("--header-h", document.querySelector(".header").offsetHeight + "px");
       }).observe(document.querySelector(".header"));
 
-      // On the day itself, open on that date and the current step
-      const today = nowInTokyo().day;
-      if (today === "2026-12-25") {
-        state.date = "25";
-        document.querySelectorAll(".date-btn").forEach((b) => b.classList.toggle("active", b.dataset.date === "25"));
-      }
+      // On the day itself, open on the current step
       state.selectedId = currentStepId() || state.selectedId;
       hint.textContent = window.matchMedia("(pointer: coarse)").matches ? "2本指で拡大・横ドラッグで移動" : "ドラッグで移動・Ctrl＋ホイールで拡大";
 
       // Initial render
       renderFavCounts();
-      updateDateBanner();
       updateRouteHighlights();
       renderMapPins();
       renderDetail();
